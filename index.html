@@ -378,6 +378,62 @@ body.motion-off{scroll-behavior:auto}
 }
 @media(prefers-reduced-motion:reduce){.window-frame *,.planter *,.student-stage svg *{animation:none!important}}
 
+
+/* Scientific visual proof — large enough for a classroom projector */
+.math-proof{margin-top:13px;background:#f4f8f4;border:1px solid #dce9df;border-radius:17px;padding:13px 14px 12px}
+.math-proof-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
+.math-eyebrow{font-size:9px;font-weight:900;letter-spacing:.14em;color:#578174}
+.math-proof h3{font-size:17px;line-height:1.1;letter-spacing:-.035em;margin:2px 0 0}
+.math-info{font-size:10px;color:#597971;text-align:right;max-width:125px;font-weight:700}
+.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.formula-card{padding:10px 10px 11px;background:#fff;border:1px solid #d6e6dd;border-radius:12px;min-width:0;box-shadow:0 4px 12px #1c433010}
+.formula-card.unpaid-formula{border-color:#e1dff0}
+.formula-label{display:flex;align-items:center;flex-wrap:wrap;gap:3px;font-size:11px;font-weight:850;line-height:1.2}
+.formula-label span{flex-basis:100%;font-size:9px;font-weight:500;color:#899994;margin-top:2px}
+.equation{display:flex;align-items:baseline;gap:clamp(4px,.6vw,9px);margin-top:6px;font-variant-numeric:tabular-nums}
+.formula-number{font-size:clamp(16px,2vw,23px);font-weight:780;letter-spacing:-.045em}
+.formula-symbol{font-size:15px;font-weight:650;color:#a1b1ad}
+.equation strong{margin-left:auto;font-size:clamp(20px,2.8vw,32px);letter-spacing:-.045em;color:#167c70}
+.unpaid-formula .equation strong{color:#6864aa}
+.equation .changed{animation:proofShift .55s cubic-bezier(.22,1,.36,1)}
+.proof-caption{margin-top:10px;font-size:11px;line-height:1.45;color:#607773}
+@keyframes proofShift{0%{opacity:.35;transform:translateY(10px);filter:blur(2px)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+.distribution-card{margin-top:16px;padding:0 18px;overflow:hidden}
+.dist-summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:15px 0}
+.dist-summary::-webkit-details-marker{display:none}
+.dist-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:#e3f1e8;color:#286f65;font-size:21px;font-weight:700}
+.dist-summary>span:nth-child(2){flex:1;min-width:0}
+.dist-summary strong{display:block;font-size:15px;letter-spacing:-.02em}
+.dist-summary small{display:block;font-size:11px;color:#627370;line-height:1.45;margin-top:3px}
+.dist-content{border-top:1px solid #e6eeea;padding:15px 0 18px}
+.dist-intro{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;margin-bottom:13px}
+.dist-intro span{font-size:11px;color:#70807d}
+.dist-panels{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.dist-panel{border:1px solid #dfe9e3;border-radius:15px;padding:12px;background:linear-gradient(180deg,#fcfffc,#f3f9f4);overflow:hidden}
+.dist-panel:nth-child(2){border-color:#e8e5f2;background:linear-gradient(180deg,#fefdff,#f5f3fe)}
+.dist-head{font-size:12px;font-weight:850;display:flex;align-items:center;gap:4px}
+.dist-head span{margin-left:auto;color:#6f8280;font-size:10px;font-weight:700}
+.dist-bars{display:flex;gap:clamp(2px,.35vw,6px);align-items:end;height:123px;margin-top:15px;padding-bottom:4px;border-bottom:1px solid #bdcec4;
+ background:repeating-linear-gradient(to top,#ebf0eb 0px,#ebf0eb 1px,transparent 1px,transparent 30px)}
+.dist-bin{height:0;min-height:2px;flex:1;border:0;padding:0;display:block;position:relative;cursor:pointer;
+ background:linear-gradient(0deg,#238e80,#73c0a5);border-radius:5px 5px 1px 1px;transition:height .75s cubic-bezier(.18,1,.32,1),opacity .5s,filter .3s;
+ box-shadow:inset 0 1px 0 #ffffff70}
+.dist-panel:nth-child(2) .dist-bin{background:linear-gradient(0deg,#6561ac,#a8a3d4)}
+.dist-bin.zero-bin{background:linear-gradient(0deg,#c77739,#ecb46d)!important}
+.dist-bin:hover,.dist-bin:focus-visible{filter:brightness(1.13);outline:2px solid #244f49;outline-offset:2px;z-index:2}
+.dist-bin.dropped-bin{opacity:.16}
+.dist-axis{display:flex;justify-content:space-between;color:#748582;font-size:10px;margin-top:6px}
+.dist-inspector{margin-top:12px;padding:9px 12px;background:#edf5ef;border-radius:11px;color:#4e6d62;font-size:12px}
+.dist-inspector strong{color:#19453f}
+body.presentation .distribution-card{display:none}
+@media(max-width:680px){
+ .formula-grid,.dist-panels{grid-template-columns:1fr}
+ .equation{gap:9px}.formula-number{font-size:20px}.equation strong{font-size:28px}
+ .math-proof h3{font-size:15px}.math-info{font-size:9px}
+ .dist-intro{display:block}.dist-intro span{display:block;margin-top:3px}
+}
+@media(prefers-reduced-motion:reduce){.dist-bin,.equation .changed{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -476,6 +532,21 @@ body.motion-off{scroll-behavior:auto}
           <div class="flow-sub">Excluded from the comparison: <span class="flow-pills"><b>8 with tuition</b><b>30 without tuition</b></span></div>
         </div>
       </div>
+
+      <section class="math-proof" aria-label="Live calculation of group means">
+        <div class="math-proof-heading"><div><span class="math-eyebrow">THE MATHEMATICS BEHIND THE REVEAL</span><h3>Watch the denominator change</h3></div><span class="math-info" id="proofContext">Zeros change the count, not the sum</span></div>
+        <div class="formula-grid">
+          <div class="formula-card paid-formula">
+            <div class="formula-label"><i class="dot paid"></i> Paid tuition <span>total final marks ÷ included students</span></div>
+            <div class="equation" aria-live="off"><span class="formula-number" id="paidSum">—</span><span class="formula-symbol">÷</span><span class="formula-number counted" id="paidDivisor">181</span><span class="formula-symbol">=</span><strong id="paidProof">10.92</strong></div>
+          </div>
+          <div class="formula-card unpaid-formula">
+            <div class="formula-label"><i class="dot unpaid"></i> No paid tuition <span>total final marks ÷ included students</span></div>
+            <div class="equation" aria-live="off"><span class="formula-number" id="unpaidSum">—</span><span class="formula-symbol">÷</span><span class="formula-number counted" id="unpaidDivisor">214</span><span class="formula-symbol">=</span><strong id="unpaidProof">9.99</strong></div>
+          </div>
+        </div>
+        <div class="proof-caption" id="proofCaption">Each zero contributes 0 to the sum but 1 to the number of included students. Remove zeros, and the average can rise without changing any grade.</div>
+      </section>
       <div class="scene-tip" id="sceneTip">✦ Tap an illustrated student to see one original recorded final mark and whether it counts.</div>
       <p class="scene-note"><span class="bullet">✳</span><span><b>Illustrated students are representative artwork.</b> The numbers come from the original 395 records. Open the record gallery below to see every student represented individually.</span></p>
     </section>
@@ -515,6 +586,20 @@ body.motion-off{scroll-behavior:auto}
       </section>
     </aside>
   </main>
+
+  <section class="distribution-card card" aria-label="Optional live grade-distribution explorer">
+    <details id="distributionDetails">
+      <summary class="dist-summary"><span class="dist-icon">▥</span><span><strong>See every grade, not just the average</strong><small>Optional: animated grade distribution for G3 = 0–20. Open to see what disappears when the sample changes.</small></span><span class="chevron">›</span></summary>
+      <div class="dist-content">
+        <div class="dist-intro"><strong>Counts of students at each final grade</strong><span id="distScenario">Full observed sample · 395 records</span></div>
+        <div class="dist-panels">
+          <div class="dist-panel"><div class="dist-head"><i class="dot paid"></i> Paid tuition <span id="paidDistN">n = 181</span></div><div id="paidGradeBins" class="dist-bars" aria-label="Paid group grade frequency histogram"></div><div class="dist-axis"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
+          <div class="dist-panel"><div class="dist-head"><i class="dot unpaid"></i> No paid tuition <span id="unpaidDistN">n = 214</span></div><div id="unpaidGradeBins" class="dist-bars" aria-label="No-paid group grade frequency histogram"></div><div class="dist-axis"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
+        </div>
+        <div class="dist-inspector" id="distInspector" aria-live="polite"><strong>Tip:</strong> Tap or hover over any bar to see the exact number of records at that grade. Grade 0 is highlighted in amber.</div>
+      </div>
+    </details>
+  </section>
   <div class="content-low">
     <section class="roster card">
       <details id="rosterDetails">
@@ -637,10 +722,51 @@ function resetLimits(){const a=candidateGroups();state.limits=a.map(x=>x.length)
 function statsFor(g,candidates){
  const arr=state.lab?candidates.slice(0,Math.min(state.limits[g],candidates.length)):candidates;
  const total=arr.reduce((s,r)=>s+r.grade,0);
- return {arr,count:arr.length,mean:total/arr.length,pass:arr.filter(r=>r.grade>=state.cutoff).length,zero:allRecords[g].filter(r=>r.grade===0).length};
+ return {arr,count:arr.length,total,mean:total/arr.length,pass:arr.filter(r=>r.grade>=state.cutoff).length,zero:allRecords[g].filter(r=>r.grade===0).length};
 }
 function put(id,v){el(id).textContent=v}
 function fmt(value){return (value>0?'+':'')+value.toFixed(2)}
+
+const maxGradeBin=Math.max(...allRecords.flatMap(records=>Array.from({length:21},(_,grade)=>records.filter(r=>r.grade===grade).length)));
+function buildHistograms(){
+ list.forEach(key=>{
+   const host=el(key+'GradeBins');
+   for(let i=0;i<=20;i++){
+     const bin=document.createElement('button');
+     bin.type='button';bin.className='dist-bin'+(i===0?' zero-bin':'');
+     bin.title='Final grade '+i+'/20';
+     bin.setAttribute('aria-label','Show the number of students with final grade '+i+' in the '+key+' group');
+     bin.addEventListener('click',()=>explainGrade(key,i));
+     host.appendChild(bin);
+   }
+ });
+}
+function explainGrade(key,grade){
+ const g=key==='paid'?0:1;
+ const candidates=candidateGroups()[g];
+ const sample=state.lab?candidates.slice(0,state.limits[g]):candidates;
+ const count=sample.filter(r=>r.grade===grade).length;
+ const base=allRecords[g].filter(r=>r.grade===grade).length;
+ const message=grade===0&&state.positive?
+   'Those '+base+' recorded zero grades still exist in the original data but have been excluded from this comparison.':
+   'This view includes '+count+' record'+(count===1?'':'s')+' with final grade '+grade+'/20.';
+ el('distInspector').innerHTML='<strong>'+groupNames[g]+' · G3 = '+grade+'/20</strong> · '+message;
+}
+function updateHistograms(st){
+ list.forEach((key,g)=>{
+   put(key+'DistN','n = '+st[g].count);
+   const hist=Array.from({length:21},(_,grade)=>st[g].arr.filter(r=>r.grade===grade).length);
+   Array.from(el(key+'GradeBins').children).forEach((bin,grade)=>{
+     const pct=Math.min(100,100*hist[grade]/Math.max(1,maxGradeBin));
+     bin.style.height=hist[grade]===0?'2px':pct+'%';
+     bin.classList.toggle('dropped-bin',grade===0&&state.positive);
+     bin.title=groupNames[g]+' · G3 '+grade+'/20 · '+hist[grade]+' included records';
+     bin.setAttribute('aria-label',bin.title);
+   });
+ });
+ put('distScenario',state.lab?'Illustrative selection · '+(st[0].count+st[1].count)+' records':state.positive?'Positive-grade sample · 357 records':'Full observed sample · 395 records');
+}
+
 function redraw(){
  const candidates=candidateGroups();
  if(!state.lab)state.limits=candidates.map(a=>a.length);
@@ -650,6 +776,7 @@ function redraw(){
  const used=st[0].count+st[1].count;
  const originalView=!state.lab;
  const previousGap=el('bigGap').textContent;
+ const previousDivisor=[el('paidDivisor').textContent,el('unpaidDivisor').textContent];
  el('app').dataset.step=state.step;
  el('allBtn').setAttribute('aria-pressed',String(!state.positive&&!state.lab));
  el('positiveBtn').setAttribute('aria-pressed',String(state.positive&&!state.lab));
@@ -677,6 +804,21 @@ function redraw(){
   allRecords[g].forEach((r,i)=>{const excluded=state.positive&&r.grade===0||state.lab&&!keep.has(i);gallery[i].classList.toggle('excluded',excluded);gallery[i].style.transitionDelay=(i%10*14)+'ms'});
  });
  put('passCounts',st[0].pass+' / '+st[0].count+' · '+st[1].pass+' / '+st[1].count);
+ list.forEach((key,g)=>{
+   const group=st[g];
+   put(key+'Sum',group.total.toLocaleString('en-US'));
+   put(key+'Divisor',group.count);
+   put(key+'Proof',group.mean.toFixed(2));
+   if(previousDivisor[g]!==String(group.count)){
+     const node=el(key+'Divisor');
+     node.classList.remove('changed');
+     void node.offsetWidth;
+     node.classList.add('changed');
+   }
+ });
+ put('proofContext',state.lab?'Exploratory subset — totals can change':state.positive?'Same total G3 points · fewer students':'A zero adds to n, not the sum');
+ put('proofCaption',state.lab?'In this illustrative selection both the group totals and denominators can change, because fewer observed records have been selected.':state.positive?'We removed 8 + 30 zero grades. The group sums stay identical to the full sample, while n becomes 173 and 184. The average is total marks divided by n.':'A recorded zero adds 0 to the grade sum and 1 to the student count. Comparing both sample definitions shows how the denominator changes.');
+ updateHistograms(st);
  put('passCountDescription','Passed · paid / unpaid');
  put('bigGap',fmt(gap));
  el('bigGap').classList.toggle('negative',gap<0);
@@ -770,7 +912,7 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='Escape'&&spotlightOpen){spotlightOpen=null;updateSpotlight();}
 });
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('presentation')});
-buildScenes();buildGallery();redraw();
+buildScenes();buildGallery();buildHistograms();redraw();
 </script>
 </body>
 </html>
