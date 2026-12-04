@@ -79,6 +79,28 @@ The Evidence Lab also contains an analysis-trail diagram (raw 395 → positive 3
 
 **Presentation route:** main classroom 395 → filter 357 → sum / denominator proof → optional Evidence Lab. On a short call, show just the CI chart or the G1/G2 scatterplot as the extra third demonstration.
 
+
+## One-screen presentation stage (recommended for the teacher)
+
+Press **⛶ Present** or **F** to open a dedicated, compact full-screen story instead of a long scrolling page. This works best on a laptop/projector at 16:9.
+
+- **Stage 1:** all original records (181 paid; 214 no paid). Mean G3 10.92 vs 9.99; published Welch p = 0.038 and 95% CI [+0.05, +1.82].
+- **Stage 2:** exclude the 38 recorded zero final grades (8 paid; 30 no paid), leaving 173 vs 184. Sums of G3 remain 1,977 and 2,137; means move to 11.43 vs 11.61; paid-minus-no-paid gap becomes −0.19, Welch p = 0.585 and 95% CI [−0.86, +0.48]. Cohen's d ≈ −0.06. Non-significance is not proof of equality.
+- **Stage 3 (optional):** slide the headcounts of a fixed shuffled selection of the original positive-grade records. Descriptive averages update; published inferential tests are not misrepresented as new results.
+- **Interactive students:** 12 representative illustrated figures correspond to actual selected source records, not 395 separate large characters. Click one to inspect its recorded G3 mark and inclusion status. The 395-icon record gallery remains on the detailed page.
+- **Controls:** **Next**, **Previous**, **Restart**, **Exit stage**, **Pause motion**; arrow-right/arrow-left navigate, R resets, F toggles stage, Escape exits fullscreen/stage. The mobile view remains scrollable when the scene cannot fit.
+
+The separate detailed page and four-module Research Evidence Lab remain available after exiting the stage.
+
+### Professor-proof research cautions
+- This is an observational dataset from two Portuguese secondary schools; **no causal effect can be concluded** from group differences.
+- The dataset does not confirm why the 38 zero final grades were recorded. The main paper treats them as potentially unrecorded final assessments, but the sensitivity analysis with zeros included is essential.
+- The positive-grade sample is **selected on the outcome**, which can introduce selection bias; the two samples answer slightly different descriptive questions.
+- Published p-values refer only to the full published sample or the 357-record positive-grade sample, **not** manual What-if selections.
+- A large p-value is **not** the probability that the null hypothesis is true; a statistically significant result is not necessarily educationally meaningful.
+- The raw school-support gap (−2.21) and adjusted regression coefficient (−0.047) are different quantities; the chart uses a stated common scale and does not imply causal effects.
+- Pause/reduced-motion controls limit potentially distracting movement, while the core statistical values remain legible without animation.
+
 ## Dataset and authors
 Dataset: Student Performance mathematics records from Portuguese secondary schools, made available via Kaggle/UCI. Original source: Cortez & Silva (2008). Presentation team: Kshitij Taluja, Sahaja D., Devansh Chhabria, Aliston Laiju.
 
