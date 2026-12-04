@@ -1255,6 +1255,10 @@ body.motion-off .stage-zero-chip{opacity:1;transform:none}
  .stage-frame.atlas-mode .stage-top{grid-template-columns:minmax(155px,.55fr) minmax(360px,1.4fr) auto}
 }
 
+
+/* Final typography fix: legacy sample-flow <b> styling must not split the record tally. */
+.stage-zero-rail small b{display:inline!important;font:inherit!important;color:#a17d4d!important}
+.stage-zero-rail small{white-space:nowrap!important;line-height:1.35!important}
 </style>
 </head>
 <body>
