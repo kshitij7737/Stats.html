@@ -275,6 +275,27 @@ body.motion-off{scroll-behavior:auto}
 }
 @media(prefers-reduced-motion:reduce){.flow-loss,.board:after{animation:none!important}}
 
+
+/* Reveal and projector finishing touches */
+#comparePositive.locked{background:#ffffff09;border-style:dashed;border-color:#ffffff4d}
+#comparePositive.locked strong{color:#e9c58e;font-size:26px;letter-spacing:.05em}
+#comparePositive:not(.locked) strong{animation:gapReveal .55s cubic-bezier(.22,1,.36,1) both;color:#f3d5b6}
+#comparePositive.locked small{color:#c5d8d7}
+#bigGap.negative{color:#ffd19b}
+#gapMarker.negative{background:#f3b77f;box-shadow:0 0 0 5px #f5af7120}
+.zero-row{grid-template-columns:123px minmax(0,1fr) 48px}
+.zero-row .zero-name{white-space:nowrap;font-size:10px}
+.zero-row .zero-track{background:repeating-linear-gradient(90deg,#edf2ee 0,#edf2ee calc(25% - 1px),#d6e0d8 calc(25% - 1px),#d6e0d8 25%)}
+.zero-row .zero-fill{background:linear-gradient(90deg,#d9a16e,#ca7d49)}
+@media(max-width:560px){
+ .top-actions{gap:3px}
+ #motionBtn{display:none}
+ .brand{font-size:10px;gap:5px}
+ .brand-mark{width:28px;height:28px}
+ .zero-row{grid-template-columns:104px minmax(0,1fr) 44px}
+ .zero-row .zero-name{font-size:10px}
+}
+@media(max-width:390px){.top-actions .outline-btn{font-size:10px;padding:7px 6px}}
 </style>
 </head>
 <body>
@@ -370,7 +391,7 @@ body.motion-off{scroll-behavior:auto}
         <div class="before-after" id="beforeAfter" aria-label="Published before and after mean-grade comparisons">
           <div class="comp-scene selected" id="compareAll"><div class="tiny-caption">All 395</div><strong>+0.94</strong><small>Paid ahead</small></div>
           <span class="comp-arrow">→</span>
-          <div class="comp-scene" id="comparePositive"><div class="tiny-caption">357 above zero</div><strong>−0.19</strong><small>Paid behind</small></div>
+          <div class="comp-scene locked" id="comparePositive"><div class="tiny-caption">357 above zero</div><strong id="afterValue">?</strong><small id="afterCaption">Click to reveal</small></div>
         </div>
         <div class="insight-tip" id="gapTip">Positive means the paid group scored higher on average. This does not prove tuition caused higher scores.</div>
       </section>
@@ -383,9 +404,9 @@ body.motion-off{scroll-behavior:auto}
         <div class="metric-row"><div class="metric-label"><span><i class="dot paid"></i>Paid tuition</span><strong id="paidPass">—</strong></div><div class="track"><div class="fill paid" id="paidPassBar"></div></div></div>
         <div class="metric-row" style="margin-bottom:6px"><div class="metric-label"><span><i class="dot unpaid"></i>No paid tuition</span><strong id="unpaidPass">—</strong></div><div class="track"><div class="fill unpaid" id="unpaidPassBar"></div></div></div>
         <div class="zero-explainer" aria-label="Recorded zero rates by tuition status">
-          <div class="zero-head"><strong>Why does the gap flip?</strong><span>Recorded zeros by original group</span></div>
-          <div class="zero-row"><span class="zero-name"><i class="dot paid"></i>Paid tuition</span><div class="zero-track"><div class="zero-fill" style="width:4.42%"></div></div><strong>8/181</strong></div>
-          <div class="zero-row"><span class="zero-name"><i class="dot unpaid"></i>No paid</span><div class="zero-track"><div class="zero-fill" style="width:14.02%"></div></div><strong>30/214</strong></div>
+          <div class="zero-head"><strong>Why does the gap flip?</strong><span>Zero rate · scale 0–20%</span></div>
+          <div class="zero-row"><span class="zero-name"><i class="dot paid"></i>Paid · 8/181</span><div class="zero-track"><div class="zero-fill" style="width:22.1%"></div></div><strong>4.4%</strong></div>
+          <div class="zero-row"><span class="zero-name"><i class="dot unpaid"></i>No paid · 30/214</span><div class="zero-track"><div class="zero-fill" style="width:70.1%"></div></div><strong>14.0%</strong></div>
         </div>
         <div class="footline"><span id="passCountDescription">Number passing</span><strong id="passCounts">—</strong></div>
       </section>
@@ -557,6 +578,8 @@ function redraw(){
  put('passCounts',st[0].pass+' / '+st[0].count+' · '+st[1].pass+' / '+st[1].count);
  put('passCountDescription','Passed · paid / unpaid');
  put('bigGap',fmt(gap));
+ el('bigGap').classList.toggle('negative',gap<0);
+ el('gapMarker').classList.toggle('negative',gap<0);
  if(previousGap!==fmt(gap)){
    el('bigGap').classList.remove('flip');
    void el('bigGap').offsetWidth;
@@ -569,6 +592,9 @@ function redraw(){
  el('filterStory').classList.toggle('visible',state.positive);
  el('compareAll').classList.toggle('selected',!state.positive&&!state.lab);
  el('comparePositive').classList.toggle('selected',state.positive&&!state.lab);
+ el('comparePositive').classList.toggle('locked',!state.positive);
+ put('afterValue',state.positive?'−0.19':'?');
+ put('afterCaption',state.positive?'Paid behind':'Click to reveal');
  spotlightRecords.forEach((records,g)=>{
    const included=new Set(st[g].arr.map(r=>r.index));
    Array.from(el(list[g]+'Scene').children).forEach((avatar,i)=>avatar.classList.toggle('seat-excluded',!included.has(records[i].index)));
