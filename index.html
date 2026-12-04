@@ -604,6 +604,100 @@ body.presentation .research-studio{display:block}
 .viva-items p{font-size:12px;color:#5a7068;margin:8px 0 0;line-height:1.6}
 @media(max-width:700px){.paper-trail{display:grid;grid-template-columns:1fr 10px 1fr;gap:7px}.paper-trail>div{min-width:0}.paper-trail>.trail-arrow:nth-of-type(2){display:none}.paper-trail>div:last-child{grid-column:3}.control-actions{gap:10px}}
 @media(max-width:420px){.paper-trail{display:flex;overflow-x:auto;gap:6px}.paper-trail>div{flex-shrink:0}.paper-trail>div:last-child{grid-column:auto}.paper-trail>.trail-arrow:nth-of-type(2){display:block}.viva-questions>summary>span:not(.chevron){display:none}}
+
+/* Projector-first focus mode: deliberate narrative, not another scrolling dashboard */
+.speaker:not(.visible){opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,calc(100% + 50px))}
+.speaker.visible{opacity:1;visibility:visible}
+.stage-frame[hidden]{display:none!important}
+body.stage-active{overflow:hidden}
+.stage-frame{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 5% 8%,#e0ede6 0,transparent 40%),radial-gradient(circle at 90% 80%,#eeebf9 0,transparent 36%),#f4f5f1;overflow:auto;padding:clamp(12px,1.5vh,25px) clamp(16px,2.4vw,52px);color:#183038}
+.stage-shell{max-width:1780px;margin:0 auto;height:100%;min-height:710px;display:flex;flex-direction:column;gap:clamp(9px,1.15vh,18px)}
+.stage-top{display:grid;grid-template-columns:minmax(170px,.65fr) 1.5fr auto;gap:16px;align-items:center;min-height:73px}
+.stage-brand{display:flex;gap:9px;align-items:center;line-height:1.2}.stage-brand-mark{font-size:18px;border-radius:12px;background:#164941;color:white;display:grid;place-items:center;width:45px;height:45px;font-weight:850}
+.stage-brand strong{display:block;font-size:13px;letter-spacing:.14em}.stage-brand small{display:block;font-size:11px;color:#778b82}
+.stage-title-wrap{text-align:center}.stage-title-wrap h2{font:normal clamp(30px,3.3vw,56px)/1 Georgia,serif;letter-spacing:-.052em;margin:1px 0 0}.stage-title-wrap em{color:#157a6e}
+.stage-micro{font-size:10px;letter-spacing:.19em;font-weight:850;color:#5b887d}
+.stage-actions{display:flex;align-items:center;gap:12px}
+.stage-pager{font-weight:900;letter-spacing:.08em;color:#3a7465;font-size:14px;white-space:nowrap}
+.stage-close{border:1px solid #cad8d0;border-radius:100px;padding:11px 15px;background:#fff;font-weight:850;color:#31473f;white-space:nowrap}
+.stage-banner{display:flex;align-items:center;gap:11px;background:#e8f2e9;border:1px solid #d6e6d8;border-radius:16px;padding:11px 16px}
+.stage-signal{width:11px;height:11px;background:#1a9776;border-radius:50%;box-shadow:0 0 0 4px #1a97761c;flex:none}
+.stage-banner>div{flex:1}.stage-banner b{display:block;font-size:15px;line-height:1.15}.stage-banner p{font-size:12px;color:#577367;margin:3px 0 0}
+.stage-source{font-size:10px;letter-spacing:.1em;font-weight:850;color:#6d877c;white-space:nowrap}
+.stage-grid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);gap:14px;min-height:0;flex:1}
+.stage-classroom{background:#fff;border:1px solid #dbe8dd;border-radius:22px;padding:clamp(12px,1.3vw,21px);box-shadow:0 16px 45px #1f4c3710;min-width:0;display:flex;flex-direction:column}
+.stage-group-head{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:850;font-size:11px;letter-spacing:.09em;color:#53776b;margin-bottom:11px}
+.stage-group-head span:last-child{letter-spacing:0;color:#1d7567}
+.stage-rooms{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}
+.stage-room{display:flex;flex-direction:column;border-radius:17px;padding:11px;background:linear-gradient(165deg,#ecf8f0,#dcebe1);border:1px solid #d3e3d9;min-width:0;position:relative;overflow:hidden}
+.stage-room:after{content:"";position:absolute;top:14%;right:7%;width:40%;height:26%;border:5px solid #fff9;background:linear-gradient(#b5d9d9,#d0e9d5 60%,#a6c2ac 61%);border-radius:9px;opacity:.35;pointer-events:none;box-shadow:0 4px 16px #16463512}
+.stage-room.is-unpaid{background:linear-gradient(165deg,#f3f1fd,#e9e4f6);border-color:#e0dced}
+.stage-chalkboard{background:#165950;color:white;border:3px solid #c9ae8b;border-radius:11px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:5px;position:relative;z-index:1;box-shadow:0 4px 12px #26462b22}
+.is-unpaid .stage-chalkboard{background:#585092}
+.stage-chalkboard small{display:block;font-size:10px;letter-spacing:.12em;opacity:.8}
+.stage-chalkboard strong{display:block;font-size:clamp(12px,1vw,18px);letter-spacing:.02em}
+.stage-headcount{text-align:right;white-space:nowrap}.stage-headcount b{display:block;font-size:clamp(20px,1.7vw,30px);line-height:1}.stage-headcount span{font-size:9px;text-transform:uppercase}
+.stage-students{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;place-items:end center;gap:1px;min-height:0;padding-top:8px}
+.stage-students .stage-kid{max-width:100%;width:min(100%,112px);height:auto;position:relative;display:block;transform-origin:50% 85%;animation:stageKidIntro .8s cubic-bezier(.22,1,.36,1) both}
+.stage-students .stage-kid svg{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 4px #264c3225)}
+.stage-kid[data-excluded="true"]{opacity:.14;filter:grayscale(1);transform:scale(.76) translateY(12px);transition:opacity .6s ease,filter .6s ease,transform .6s ease}
+.stage-kid:not([data-excluded="true"]){opacity:1;filter:none;transform:scale(1);transition:opacity .6s ease,filter .6s ease,transform .6s ease}
+.stage-room-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #cae2d2;gap:8px;padding:8px 3px 0;color:#547065;font-size:11px}
+.stage-room-foot strong{font-size:clamp(21px,1.8vw,30px);font-variant-numeric:tabular-nums;color:#166f63}
+.is-unpaid .stage-room-foot{border-color:#d4cfe6}.is-unpaid .stage-room-foot strong{color:#655cac}
+.stage-sample-flow{display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:center;margin-top:11px;background:#f7f9f5;border:1px solid #e3eee5;border-radius:14px;padding:9px 15px}
+.stage-sample-flow>div:first-child,.stage-sample-flow>div:last-child{text-align:center}.stage-sample-flow b{font:normal clamp(21px,2.1vw,35px)/1 Georgia,serif;letter-spacing:-.05em;display:block}
+.stage-sample-flow span{font-size:10px;letter-spacing:.055em;color:#6b8579;font-weight:800}
+.stage-flow-mid{text-align:center;position:relative;min-width:0}
+.stage-flow-mid span{display:block;color:#b07137;font-size:clamp(10px,.84vw,13px);margin-bottom:6px}
+.stage-flow-mid i{display:block;position:relative;width:100%;height:2px;background:linear-gradient(90deg,#9cbdae,#d7a96e)}
+.stage-flow-mid i:after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid #c08f5d;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.stage-analysis{min-width:0;display:flex;flex-direction:column;gap:11px}
+.stage-metric{background:#1c3639;color:#fff;border-radius:22px;padding:clamp(15px,1.4vw,26px);flex:1;display:flex;flex-direction:column;min-height:0}
+.stage-metric-label{display:flex;justify-content:space-between;font-size:11px;font-weight:850;letter-spacing:.1em;color:#b0cec5}
+.stage-metric-label small{font-size:10px;letter-spacing:0;color:#b8d0c8}
+.stage-metric-number{font:normal clamp(65px,7.2vh,122px)/1 Georgia,serif;letter-spacing:-.07em;margin-top:auto;color:#fbfcf7;transition:color .5s}
+.stage-metric-number.is-negative{color:#f3bc87}
+.stage-metric-unit{font-size:13px;color:#c2d8ce;margin:3px 0 auto}
+.stage-meter{position:relative;height:3px;background:#637e80;margin:18px 8px 0}
+.stage-meter-center{position:absolute;left:50%;top:-12px;height:27px;border-left:1px solid #d6e3d9b0}
+.stage-meter-marker{position:absolute;top:-10px;width:18px;height:22px;border-radius:9px;background:#efbd81;transform:translateX(-50%);box-shadow:0 0 0 5px #efbd8124;transition:left .8s cubic-bezier(.22,1,.36,1)}
+.stage-meter-labels{display:flex;justify-content:space-between;color:#a7c4ba;font-size:10px;padding-top:11px}
+.stage-means{display:grid;grid-template-columns:1fr 18px 1fr;gap:9px;align-items:center;margin-top:15px}
+.stage-means>div{border:1px solid #ffffff36;background:#ffffff13;border-radius:12px;padding:7px 10px}
+.stage-means>div>span{color:#b1cfc5;font-size:9px;letter-spacing:.055em;font-weight:800;display:block}
+.stage-means b{font-size:clamp(20px,2vw,29px);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.stage-change-arrow{color:#f1c28a;text-align:center;font-size:20px}
+.stage-proof{background:#fff;border:1px solid #dce9e2;border-radius:17px;padding:12px 15px}
+.stage-proof-title{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:6px}
+.stage-proof-title b{font-size:11px;letter-spacing:.04em;color:#3d7162}
+.stage-proof-title small{font-size:10px;color:#6d8a7b}
+.stage-equation{display:grid;grid-template-columns:10px 55px minmax(52px,1fr) 14px minmax(35px,.6fr) 14px minmax(52px,1fr);gap:6px;align-items:baseline;font-variant-numeric:tabular-nums;margin:4px 0}
+.stage-equation span{font-size:12px;color:#557269}.stage-equation b{font-size:clamp(15px,1.25vw,22px);font-weight:850}
+.stage-equation strong{font-size:clamp(18px,1.5vw,25px);letter-spacing:-.04em;color:#1c7264}
+.stage-equation:last-child strong{color:#6a64ad}
+.stage-eq-dot{width:8px;height:8px;border-radius:50%;background:#178575;align-self:center}.stage-eq-dot.unpaid{background:#746db2}
+.stage-evidence{background:#eaf4ec;border:1px solid #d5e7d8;border-radius:14px;padding:9px 13px}
+.stage-evidence>span{font-size:10px;font-weight:900;letter-spacing:.075em;color:#3d7765}
+.stage-evidence p{font-size:14px;margin:1px 0 0;font-weight:750;color:#235748}
+.stage-sliders{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#fbf8ee;border-radius:12px;border:1px solid #e4d9bd;padding:9px 13px}
+.stage-sliders[hidden]{display:none}.stage-sliders label{font-size:11px;font-weight:700;color:#5c6f62}.stage-sliders label b{float:right}.stage-sliders input{margin:0;height:17px}
+.stage-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;background:white;border:1px solid #dce8de;box-shadow:0 7px 22px #2c4a3410;padding:11px 15px;border-radius:18px;min-height:75px}
+.stage-interpretation{flex:1;min-width:0}.stage-interpretation span{font-size:10px;letter-spacing:.12em;color:#407968;font-weight:900}.stage-interpretation p{font-size:clamp(12px,.95vw,16px);line-height:1.45;color:#435d52;margin:3px 0 0}
+.stage-advance{display:flex;align-items:center;gap:8px;flex:none}
+.stage-advance button{border-radius:11px;min-height:43px;padding:10px 13px;font-size:12px;font-weight:850;border:1px solid #cfdfd5;background:#f8fbf8;color:#335a4e;white-space:nowrap}
+.stage-advance .stage-next{background:#174a43;color:white;border-color:#174a43;font-size:13px;padding:10px 16px}
+.stage-advance button:disabled{opacity:.4;cursor:not-allowed}
+.stage-integrity{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#617c70;font-size:10px;font-weight:750}
+@keyframes stageKidIntro{0%{opacity:0;transform:translateY(18px) scale(.9)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-height:850px) and (min-width:960px){
+ .stage-shell{min-height:680px;gap:7px}.stage-top{min-height:60px}.stage-room{padding:8px}.stage-metric-number{font-size:clamp(51px,8vh,72px)}.stage-bottom{min-height:65px}
+ .stage-rooms{gap:8px}.stage-proof{padding:8px 12px}.stage-advance button{min-height:37px}
+}
+@media(max-width:960px){.stage-frame{padding:12px}.stage-shell{height:auto;min-height:100%;gap:9px}.stage-top{grid-template-columns:1fr auto}.stage-brand{grid-column:1}.stage-title-wrap{grid-column:1/-1;grid-row:2;text-align:left}.stage-actions{grid-column:2;grid-row:1}.stage-source{display:none}.stage-grid{grid-template-columns:1fr}.stage-classroom{min-height:450px}.stage-analysis{min-height:410px}.stage-students .stage-kid{width:min(100%,92px)}.stage-metric-number{font-size:65px}.stage-integrity{flex-wrap:wrap}.stage-room{min-height:315px}}
+@media(max-width:500px){.stage-top{gap:7px}.stage-title-wrap h2{font-size:29px}.stage-brand strong{font-size:11px}.stage-brand small{font-size:9px}.stage-close span{display:none}.stage-source{display:none}.stage-rooms{gap:5px}.stage-room{padding:5px}.stage-classroom{padding:8px;min-height:330px}.stage-room{min-height:260px}.stage-chalkboard{padding:6px}.stage-chalkboard strong{font-size:10px}.stage-headcount b{font-size:18px}.stage-students .stage-kid{width:min(100%,58px)}.stage-room-foot{font-size:9px}.stage-room-foot strong{font-size:20px}.stage-sample-flow{padding:7px}.stage-bottom{display:block}.stage-advance{justify-content:space-between;flex-wrap:wrap;margin-top:11px}.stage-advance button{flex:1;font-size:11px}.stage-evidence p{font-size:12px}.stage-equation{gap:4px;grid-template-columns:8px 46px 1fr 12px .6fr 12px 1fr}.stage-equation strong{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.stage-frame *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -914,6 +1008,69 @@ body.presentation .research-studio{display:block}
   <footer class="footer"><span>GROUP 1 · STATISTICS RESEARCH DEMONSTRATION</span><span>Keyboard: → next scene · ← previous · R reset · F presentation mode</span></footer>
 </div>
 <div class="speaker" id="speaker" role="status" aria-live="polite"><strong>WHAT TO SAY TO MA'AM</strong><p id="speakerText"></p></div>
+
+<!-- Focused, one-screen projector stage. All values are generated from original records. -->
+<section id="stageFrame" class="stage-frame" role="dialog" aria-modal="true" aria-label="One-screen live statistical demonstration" hidden>
+ <div class="stage-shell">
+  <div class="stage-top">
+   <div class="stage-brand"><span class="stage-brand-mark">G1</span><span><strong>THE STATISTICS LAB</strong><small>Extra paid maths classes • Live evidence</small></span></div>
+   <div class="stage-title-wrap"><span class="stage-micro">INTERACTIVE STUDENT PERFORMANCE RESEARCH</span><h2>One dataset. <em>Two conclusions.</em></h2></div>
+   <div class="stage-actions"><span class="stage-pager" id="stagePager">01 / 03</span><button id="stageClose" class="stage-close" aria-label="Exit presentation stage">✕ <span>Exit stage</span></button></div>
+  </div>
+  <div class="stage-banner">
+    <span class="stage-signal" aria-hidden="true"></span><div><b id="stageHeadline">Start with every recorded grade</b><p id="stageSubtitle">395 original student records · 181 with paid classes · 214 without</p></div>
+    <span class="stage-source">SOURCE: CORTEZ & SILVA (2008)</span>
+  </div>
+  <div class="stage-grid">
+    <section class="stage-classroom" aria-label="Animated comparison of the two student groups">
+     <div class="stage-group-head"><span>01 / LIVE CLASSROOM</span><span id="stageIncluded">395 students included</span></div>
+     <div class="stage-rooms">
+      <article class="stage-room is-paid">
+       <div class="stage-chalkboard"><div><small>GROUP A</small><strong>PAID TUITION</strong></div><div class="stage-headcount"><b id="stagePaidCount">181</b><span>records</span></div></div>
+       <div id="stagePaidStudents" class="stage-students" aria-hidden="true"></div>
+       <div class="stage-room-foot"><span>Mean final grade</span><strong id="stagePaidAverage">10.92</strong></div>
+      </article>
+      <article class="stage-room is-unpaid">
+       <div class="stage-chalkboard"><div><small>GROUP B</small><strong>NO PAID TUITION</strong></div><div class="stage-headcount"><b id="stageUnpaidCount">214</b><span>records</span></div></div>
+       <div id="stageUnpaidStudents" class="stage-students" aria-hidden="true"></div>
+       <div class="stage-room-foot"><span>Mean final grade</span><strong id="stageUnpaidAverage">9.99</strong></div>
+      </article>
+     </div>
+     <div class="stage-sample-flow" id="stageSampleFlow">
+      <div><b id="stageInitialN">395</b><span>ALL RECORDS</span></div><div class="stage-flow-mid"><span id="stageRemoved">SELECT THE SAMPLE RULE</span><i></i></div>
+      <div><b id="stageCurrentN">395</b><span>INCLUDED NOW</span></div>
+     </div>
+    </section>
+    <section class="stage-analysis" aria-label="Live statistical interpretation">
+     <div class="stage-metric">
+      <div class="stage-metric-label">MEAN G3 DIFFERENCE <small>PAID − NO PAID</small></div>
+      <div class="stage-metric-number" id="stageGap">+0.94</div>
+      <div class="stage-metric-unit">marks out of 20</div>
+      <div class="stage-meter" aria-label="Mean grade gap on minus two to plus two scale">
+       <div class="stage-meter-center"></div><div class="stage-meter-marker" id="stageMeterMarker" style="left:73.4%"></div>
+      </div>
+      <div class="stage-meter-labels"><span>−2</span><span>0</span><span>+2</span></div>
+      <div class="stage-means"><div><span>FULL SAMPLE</span><b>+0.94</b></div><span class="stage-change-arrow">→</span><div><span>POSITIVE GRADES</span><b id="stageOtherGap">?</b></div></div>
+     </div>
+     <div class="stage-proof">
+      <div class="stage-proof-title"><b>WHY DOES THE AVERAGE CHANGE?</b><small id="stageProofLabel">Sum of final marks ÷ number of students</small></div>
+      <div class="stage-equation"><span class="stage-eq-dot paid"></span><span>Paid</span><strong id="stagePaidSum">1,977</strong><span>÷</span><b id="stagePaidDenom">181</b><span>=</span><strong id="stagePaidMean">10.92</strong></div>
+      <div class="stage-equation"><span class="stage-eq-dot unpaid"></span><span>No paid</span><strong id="stageUnpaidSum">2,137</strong><span>÷</span><b id="stageUnpaidDenom">214</b><span>=</span><strong id="stageUnpaidMean">9.99</strong></div>
+     </div>
+     <div class="stage-evidence"><span id="stageResultTag">PUBLISHED WELCH TEST</span><p id="stageEvidence">p = 0.038 · 95% CI [+0.05, +1.82]</p></div>
+     <div class="stage-sliders" id="stageSliders" hidden>
+      <label>Paid selected <b id="stagePaidSlideN">173</b><input type="range" id="stagePaidSlider" min="1" max="173" value="173"/></label>
+      <label>No-paid selected <b id="stageUnpaidSlideN">184</b><input type="range" id="stageUnpaidSlider" min="1" max="184" value="184"/></label>
+     </div>
+    </section>
+  </div>
+  <div class="stage-bottom">
+   <div class="stage-interpretation"><span>WHAT THE DATA TELLS US</span><p id="stageTakeaway">The paid group has a higher mean in the full 395-record sample. But this is an observational comparison.</p></div>
+   <div class="stage-advance"><button id="stageReset" class="stage-reset">↺ Restart</button><button id="stageBack" class="stage-back" disabled>← Previous</button><button id="stageNext" class="stage-next">Remove the 38 zeros <span>→</span></button></div>
+  </div>
+  <div class="stage-integrity"><span>✓ 395 original records · no fabricated marks</span><span>ⓘ The cause of recorded zero grades is unknown</span><span>⚠ Association ≠ causation</span></div>
+ </div>
+</section>
 <script>
 "use strict";
 const rawGrades = [[10, 15, 10, 15, 19, 15, 9, 14, 11, 14, 10, 15, 8, 8, 11, 15, 11, 12, 15, 11, 13, 6, 14, 13, 13, 11, 13, 10, 15, 9, 6, 8, 15, 11, 10, 11, 12, 11, 6, 15, 8, 10, 8, 18, 10, 10, 10, 8, 5, 6, 18, 8, 13, 16, 15, 13, 8, 18, 11, 11, 11, 10, 8, 12, 16, 0, 14, 16, 10, 9, 9, 11, 8, 12, 12, 11, 15, 8, 10, 10, 10, 10, 11, 9, 7, 13, 10, 7, 8, 13, 14, 8, 10, 15, 4, 8, 8, 10, 13, 12, 9, 11, 13, 6, 13, 12, 0, 15, 13, 0, 18, 8, 0, 17, 10, 11, 10, 9, 14, 11, 14, 10, 12, 9, 10, 8, 12, 11, 19, 12, 14, 15, 11, 15, 18, 14, 11, 0, 8, 14, 16, 10, 14, 18, 12, 8, 11, 0, 9, 10, 11, 13, 11, 9, 14, 13, 0, 10, 11, 9, 15, 13, 11, 13, 15, 10, 13, 0, 10, 11, 12, 15, 10, 15, 10, 14, 5, 10, 6, 8, 9], [6, 6, 11, 6, 12, 16, 14, 10, 5, 15, 16, 12, 11, 17, 16, 12, 6, 18, 15, 11, 12, 18, 11, 9, 11, 20, 7, 10, 15, 9, 16, 11, 11, 9, 10, 15, 12, 16, 10, 5, 14, 10, 10, 5, 10, 6, 14, 7, 6, 14, 15, 14, 17, 14, 11, 18, 19, 10, 13, 19, 9, 16, 14, 13, 8, 13, 15, 13, 12, 11, 9, 0, 0, 0, 12, 11, 0, 0, 0, 0, 12, 15, 0, 9, 13, 0, 0, 0, 10, 0, 14, 0, 12, 13, 10, 15, 0, 7, 0, 10, 7, 12, 10, 0, 0, 6, 9, 11, 17, 8, 11, 9, 10, 13, 9, 10, 14, 15, 16, 18, 16, 6, 6, 0, 17, 14, 7, 15, 12, 14, 9, 10, 12, 11, 0, 12, 0, 12, 18, 13, 8, 5, 8, 10, 8, 8, 12, 8, 11, 14, 12, 9, 0, 9, 8, 10, 10, 11, 13, 11, 13, 18, 12, 10, 0, 13, 11, 13, 11, 9, 15, 15, 11, 16, 10, 8, 14, 0, 0, 0, 15, 17, 0, 15, 0, 10, 14, 16, 13, 8, 8, 8, 9, 11, 10, 16, 13, 12, 10, 12, 9, 11, 5, 19, 10, 7, 10, 0, 0, 0, 16, 7, 10, 9]];
@@ -1126,6 +1283,7 @@ function redraw(){
  put('proofContext',state.lab?'Exploratory subset — totals can change':state.positive?'Same total G3 points · fewer students':'A zero adds to n, not the sum');
  put('proofCaption',state.lab?'In this illustrative selection both the group totals and denominators can change, because fewer observed records have been selected.':state.positive?'We removed 8 + 30 zero grades. The group sums stay identical to the full sample, while n becomes 173 and 184. The average is total marks divided by n.':'A recorded zero adds 0 to the grade sum and 1 to the student count. Comparing both sample definitions shows how the denominator changes.');
  updateHistograms(st);
+ refreshStage(st);
  put('passCountDescription','Passed · paid / unpaid');
  put('bigGap',fmt(gap));
  el('bigGap').classList.toggle('negative',gap<0);
@@ -1219,11 +1377,7 @@ el('motionBtn').addEventListener('click',()=>{
  el('motionBtn').setAttribute('aria-pressed',String(off));
  put('motionBtn',off?'Resume motion':'Pause motion');
 });
-el('presentBtn').addEventListener('click',()=>{
- document.body.classList.toggle('presentation');
- if(document.body.classList.contains('presentation')&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
- else if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
-});
+el('presentBtn').addEventListener('click',toggleStage);
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.target&&['INPUT','TEXTAREA','SELECT','SUMMARY','A'].includes(e.target.tagName))return;
@@ -1232,9 +1386,10 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='ArrowLeft'){e.preventDefault();enterStep(state.step-1)}
  else if(e.key.toLowerCase()==='r')reset();
  else if(e.key.toLowerCase()==='f')el('presentBtn').click();
+ else if(e.key==='Escape'&&!el('stageFrame').hidden)closeStage();
  else if(e.key==='Escape'&&spotlightOpen){spotlightOpen=null;updateSpotlight();}
 });
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('presentation')});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!el('stageFrame').hidden)closeStage()});
 
 /* Paper Evidence Lab: all points come from the original Student Performance records. */
 const evidenceRows=evidenceVectors.flatMap((vs,g)=>vs.map((v,i)=>({g,i,g1:v[0],g2:v[1],g3:rawGrades[g][i],school:v[2],family:v[3],absences:v[4]}))).filter(r=>r.g3>0);
@@ -1279,7 +1434,82 @@ el('researchRatesBtn').addEventListener('click',()=>selectResearchPane('Rates'))
 el('scatterG1').addEventListener('click',()=>{scatterPeriod='g1';paintGrades()});
 el('scatterG2').addEventListener('click',()=>{scatterPeriod='g2';paintGrades()});
 
-buildScenes();buildGallery();buildHistograms();buildZeroTickets();redraw();
+
+/* Live presentation stage: single-screen proof generated from the existing state. */
+function buildStage(){
+ ['paid','unpaid'].forEach((key,g)=>{
+  const host=el('stage'+(g?'Unpaid':'Paid')+'Students');
+  spotlightRecords[g].forEach((record,i)=>{
+   const fig=document.createElement('div');
+   fig.className='stage-kid';
+   fig.innerHTML=studentSvg(i+g*5,g);
+   fig.style.animationDelay=(i*.09)+'s';
+   fig.title=groupNames[g]+' · original G3 '+record.grade+'/20';
+   host.appendChild(fig);
+  });
+ });
+}
+function refreshStage(st){
+ const p=st[0],u=st[1],diff=p.mean-u.mean,sampleSize=p.count+u.count,phase=state.step;
+ put('stagePager',('0'+(phase+1))+' / 03');
+ put('stageHeadline',phase===0?'Start with every recorded grade':phase===1?'The reveal: sample selection reverses the gap':'What-if: choose different subsets of original records');
+ put('stageSubtitle',phase===0?'395 original records: 181 paid, 214 no paid':phase===1?'38 recorded zeros excluded: 8 paid and 30 no paid':'Descriptive exploration only — not another published test');
+ put('stageIncluded',sampleSize+' students included');
+ put('stagePaidCount',p.count);
+ put('stageUnpaidCount',u.count);
+ put('stagePaidAverage',p.mean.toFixed(2));put('stageUnpaidAverage',u.mean.toFixed(2));
+ put('stageInitialN','395');put('stageCurrentN',sampleSize);
+ put('stageRemoved',phase===0?'WATCH THE SAMPLE RULE':phase===1?'− 38 RECORDED ZEROS':'EXPLORE ORIGINAL RECORDS');
+ put('stageGap',fmt(diff));
+ el('stageGap').classList.toggle('is-negative',diff<0);
+ el('stageMeterMarker').style.left=Math.max(0,Math.min(100,(diff+2)/4*100))+'%';
+ put('stageOtherGap',phase===0?'?':'−0.19');
+ put('stagePaidSum',p.total.toLocaleString('en-US'));put('stageUnpaidSum',u.total.toLocaleString('en-US'));
+ put('stagePaidDenom',p.count);put('stageUnpaidDenom',u.count);
+ put('stagePaidMean',p.mean.toFixed(2));put('stageUnpaidMean',u.mean.toFixed(2));
+ put('stageProofLabel',phase===2?'These are manually selected actual records':phase===1?'Same sums · smaller denominators':'Total final marks ÷ number of students');
+ put('stageResultTag',phase===2?'ILLUSTRATIVE SUBSET · NO INFERENCE':'PUBLISHED WELCH TEST');
+ put('stageEvidence',phase===2?'No p-value reported for manual subsets.':phase===0?'p = 0.038 · 95% CI [+0.05, +1.82]':'p = 0.585 · 95% CI [−0.86, +0.48]');
+ put('stageTakeaway',phase===0?'All 395 records: the paid group is ahead by 0.94 marks on average. But this is observational data.':phase===1?'With positive grades only, the paid group is behind by 0.19 marks. The grade sums did not change; the number of students did.':'Changing who is included changes the descriptive means. This does not establish what tuition caused.');
+ put('stageNext',phase===0?'Remove 38 zeros →':phase===1?'Try changing counts →':'Restart comparison ↺');
+ el('stageBack').disabled=phase===0;
+ el('stageSliders').hidden=phase!==2;
+ for(const [g,key] of ['Paid','Unpaid'].entries()){
+   const range=el('stage'+key+'Slider');
+   range.max=state.positive?[173,184][g]:[181,214][g];
+   range.value=st[g].count;
+   put('stage'+key+'SlideN',st[g].count);
+ }
+ spotlightRecords.forEach((records,g)=>{
+   const keep=new Set(st[g].arr.map(r=>r.index));
+   Array.from(el('stage'+(g?'Unpaid':'Paid')+'Students').children).forEach((figure,i)=>{
+    figure.dataset.excluded=String(!keep.has(records[i].index));
+   });
+ });
+}
+function closeStage(){
+ el('stageFrame').hidden=true;
+ document.body.classList.remove('stage-active','presentation');
+ el('presentBtn').textContent='⛶ Present';
+ if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+ el('presentBtn').focus();
+}
+function toggleStage(){
+ if(!el('stageFrame').hidden){closeStage();return;}
+ el('stageFrame').hidden=false;
+ document.body.classList.add('stage-active','presentation');
+ el('presentBtn').textContent='✕ Exit stage';
+ el('stageNext').focus();
+ if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+}
+el('stageClose').addEventListener('click',closeStage);
+el('stageNext').addEventListener('click',()=>enterStep(state.step+1));
+el('stageBack').addEventListener('click',()=>enterStep(state.step-1));
+el('stageReset').addEventListener('click',reset);
+el('stagePaidSlider').addEventListener('input',e=>{state.limits[0]=+e.target.value;redraw()});
+el('stageUnpaidSlider').addEventListener('input',e=>{state.limits[1]=+e.target.value;redraw()});
+
+buildScenes();buildGallery();buildHistograms();buildZeroTickets();buildStage();redraw();
 </script>
 </body>
 </html>
