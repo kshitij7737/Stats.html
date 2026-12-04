@@ -32,6 +32,13 @@ The groups were **not randomized**. The records cannot tell us why any zero was 
 The 12 large animated student illustrations are **representative vector artwork**, not photographs or one-to-one representations of the data. The expandable **record gallery** contains exactly **395 individual icons**, one per record. All graphics are drawn locally with SVG/CSS; no external animation services, tracking scripts, or network requests are needed.
 
 ### What is new in the studio edition
+- **Detailed animated classroom dioramas** in both groups: windows, natural light, plants, wall clocks, bookshelves and illustrated student desks.
+- **More expressive original SVG students**: blink, head tilts, breathing, light writing/pen motions, differing hair, glasses, clothing and school supplies. These are artistic representations, not photographs.
+- **Mathematical proof**: an updating \`total G3 ÷ students = mean G3\` display. In the official zero-removal comparison the totals are unchanged (1,977 paid and 2,137 no-paid), while denominators change from 181/214 to 173/184.
+- **38 animated record tickets**: precisely 8 paid and 30 non-paid original zero-grade records, for a visible sample-exclusion explanation.
+- **Optional audience prediction**: ask whether the paid group still leads after zero scores are removed; the answer is revealed with the research result.
+- **Histogram explorer**: two 21-bin charts (G3 from 0 to 20) recalculate from the selected records with accessible bin labels. See exactly how the grade-zero bar disappears.
+- **Projector composition**: presentation mode reduces decorative title spacing to prioritize the data story.
 - **Reveal-on-click comparison**: the filtered mean gap stays hidden until the sample changes.
 - **Student spotlights**: tap any of the 12 illustrated students to inspect one actual grade record and its inclusion status. The illustrated characters are not photographs.
 - **Motion-aware exclusion sequence**: fades selected zero-grade spotlight figures and explains all 38 excluded records (8 paid; 30 not paid).
@@ -39,8 +46,15 @@ The 12 large animated student illustrations are **representative vector artwork*
 - **What-if explorer**: samples the real records in a fixed, shuffled order; counts, means and pass rates recompute while statistical inference is hidden.
 - **Motion control**: Pause motion on desktop; system reduced-motion preferences are always respected.
 
+### Presenter focus and safety
+- Primary demonstration uses the two original paper-defined samples; use the exploratory count sliders only to illustrate how different selections affect descriptive statistics.
+- During full-screen presentation the hidden histogram and full record gallery are optional. The 38 tickets, group means and formula proof are in the main scene.
+- Never describe a significance test as measuring causal impact. The classroom groups were observational.
+- The optional prediction controls are deliberately collapsed by default to avoid distractions.
+- If animation feels distracting, select **Pause motion** (desktop) or use system Reduce Motion. No external libraries or downloaded animations are needed.
+
 ### Controls
-- **Next scene:** Arrow Right or Space
+- **Next scene:** Arrow Right or Space (when focus is not on another control)
 - **Previous scene:** Arrow Left
 - **Reset:** R
 - **Presentation mode:** F
