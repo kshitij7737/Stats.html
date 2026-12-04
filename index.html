@@ -712,6 +712,9 @@ body.stage-active{overflow:hidden}
 .stage-verdict{font-size:11px!important;line-height:1.35!important;color:#547b65!important;margin-top:3px!important;font-weight:650!important}
 @media(max-width:500px){.stage-motion{font-size:0;padding:8px}.stage-motion:before{content:"⏸";font-size:16px}.stage-record-note{bottom:65px;left:10px;right:10px}.stage-record-note span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.stage-record-note{animation:none!important}}
+
+.support-scale-note{font-size:11px!important;color:#526f62!important;border-left:2px solid #a5c6b5;padding-left:10px;margin:10px 0 3px}
+@media(max-width:500px){.stage-group-head span:first-child{font-size:9px;letter-spacing:.035em}}
 </style>
 </head>
 <body>
@@ -949,7 +952,7 @@ body.stage-active{overflow:hidden}
      <div id="researchSupport" class="research-pane" hidden>
       <span class="research-kicker">GROUP COMPARISON + REGRESSION · TABLES 4 AND 6</span><h3>Can a raw difference be misleading?</h3>
       <p>Students given school support scored lower in the raw comparison. Once the paper's model accounted for earlier grades and other factors, the adjusted association became much smaller.</p>
-      <div class="support-lenses">
+      <p class="support-scale-note">Both bar lengths show the <strong>absolute coefficient size on the same 0–2.5 mark scale</strong>; adjusted and unadjusted quantities are different estimands.</p><div class="support-lenses">
        <div class="support-view"><span class="research-kicker">RAW DIFFERENCE · YES MINUS NO</span><strong>−2.21 <small>marks</small></strong><div class="support-track"><i style="width:88.4%"></i></div><p>School support: 9.62 (n = 50) vs 11.83 (n = 307). Welch p &lt; 0.001.</p></div>
        <span class="support-arrow" aria-hidden="true">→</span>
        <div class="support-view"><span class="research-kicker">REGRESSION-ADJUSTED COEFFICIENT</span><strong>−0.05 <small>marks</small></strong><div class="support-track adjusted"><i style="width:2%"></i></div><p>Coefficient −0.047 after adjusting for G1 and the paper's other covariates; p = 0.835.</p></div>
@@ -1037,16 +1040,16 @@ body.stage-active{overflow:hidden}
   </div>
   <div class="stage-grid">
     <section class="stage-classroom" aria-label="Animated comparison of the two student groups">
-     <div class="stage-group-head"><span>01 / LIVE CLASSROOM</span><span id="stageIncluded">395 students included</span></div>
+     <div class="stage-group-head"><span>01 / LIVE CLASSROOM · 12 ILLUSTRATED RECORDS</span><span id="stageIncluded">395 students included</span></div>
      <div class="stage-rooms">
       <article class="stage-room is-paid">
        <div class="stage-chalkboard"><div><small>GROUP A</small><strong>PAID TUITION</strong></div><div class="stage-headcount"><b id="stagePaidCount">181</b><span>records</span></div></div>
-       <div id="stagePaidStudents" class="stage-students" aria-hidden="true"></div>
+       <div id="stagePaidStudents" class="stage-students" aria-label="Illustrated paid student records. Press one to inspect the recorded final grade."></div>
        <div class="stage-room-foot"><span>Mean final grade</span><strong id="stagePaidAverage">10.92</strong></div>
       </article>
       <article class="stage-room is-unpaid">
        <div class="stage-chalkboard"><div><small>GROUP B</small><strong>NO PAID TUITION</strong></div><div class="stage-headcount"><b id="stageUnpaidCount">214</b><span>records</span></div></div>
-       <div id="stageUnpaidStudents" class="stage-students" aria-hidden="true"></div>
+       <div id="stageUnpaidStudents" class="stage-students" aria-label="Illustrated no-paid student records. Press one to inspect the recorded final grade."></div>
        <div class="stage-room-foot"><span>Mean final grade</span><strong id="stageUnpaidAverage">9.99</strong></div>
       </article>
      </div>
