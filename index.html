@@ -817,6 +817,198 @@ body.director-active .stage-banner{border-color:#c4d4ac}
 @media(max-width:770px){.hero-launch-row{margin:12px 0}.hero-launch-primary,.hero-launch-secondary{flex:1;min-width:175px;padding:10px 11px}.hero-launch-primary span:nth-child(2),.hero-launch-secondary span:nth-child(2){font-size:11px}}
 @media(max-width:425px){.hero-launch-row{display:grid;grid-template-columns:1fr}.hero-launch-primary,.hero-launch-secondary{width:100%}}
 @media(prefers-reduced-motion:reduce){.hero-launch-primary,.hero-launch-secondary{transition:none!important}}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ATELIER 2026 — SCIENTIFIC STORYTELLING ART DIRECTION
+   Intent: tactile classroom illustrations, editorial typographic
+   hierarchy, museum-grade data surfaces, controlled cinematic motion.
+   All statistics are untouched; no external assets or libraries.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+ --atelier-ink:#142d30;--atelier-forest:#104d45;--atelier-lagoon:#16917e;
+ --atelier-lilac:#7063ad;--atelier-champagne:#edc38e;
+ --atelier-pale:#f3f4eb;--atelier-glow:#e7f8e9;
+ --atelier-ease:cubic-bezier(.22,1,.36,1);
+ --shadow:0 20px 54px #1b3d3518;
+}
+body{background:
+ radial-gradient(ellipse at 6% 0%,#d7efe0aa 0,transparent 41%),
+ radial-gradient(ellipse at 94% 18%,#e6e0f3aa 0,transparent 33%),
+ linear-gradient(145deg,#f8f8f0,#f1f4ee 60%,#f9f5ef);
+ color:var(--atelier-ink)}
+.shell{position:relative}
+.shell:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;
+ background-image:radial-gradient(#607e6729 .65px,transparent .65px);
+ background-size:18px 18px;mask-image:linear-gradient(180deg,#000 0,transparent 620px)}
+.topline{padding-bottom:13px;border-bottom:1px solid #c5d4c9b0;position:relative;z-index:1}
+.brand-mark,.stage-brand-mark{background:linear-gradient(140deg,#0d423a,#1f7565);box-shadow:inset 0 2px 0 #ffffff24,0 8px 22px #245d4940;border:1px solid #164c42}
+.hero{position:relative;z-index:1;padding:clamp(16px,2.2vw,38px) clamp(18px,2.8vw,38px);
+ border:1px solid #cdded1;border-radius:25px;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 88% 4%,#d9e9d6c4 0,transparent 42%),
+ linear-gradient(115deg,#fffefaee,#eef5eced 68%,#eeeafaee);
+ box-shadow:0 17px 48px #274f3520,inset 0 1px 0 white}
+.hero:before{content:"";position:absolute;right:-65px;top:-210px;width:460px;height:460px;border:1px solid #366c5a20;border-radius:50%;
+ box-shadow:0 0 0 48px #ffffff20,0 0 0 96px #2d86620b,0 0 0 145px #ffffff18;pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(112deg,transparent 28%,#ffffff57 48%,transparent 68%);
+ transform:translateX(-120%);animation:atelierHeroGlint 14s ease-in-out infinite}
+.hero>div{position:relative;z-index:1}
+.hero h1{font-size:clamp(40px,4.7vw,79px);line-height:.98;letter-spacing:-.057em;text-wrap:balance;
+ text-shadow:0 2px 0 #ffffff70}
+.hero h1 em{color:#127364;text-shadow:0 2px 0 #cce3d6}
+.hero p{max-width:650px;font-size:clamp(15px,1.28vw,18px);line-height:1.48;color:#4b6764}
+.hero-facts{gap:0;border-radius:15px;background:#ffffffe5;border:1px solid #e0e9df;box-shadow:0 7px 20px #286d4616;overflow:hidden}
+.hero-facts .fact{padding:10px clamp(8px,1.1vw,18px)}
+.hero-facts .fact strong{letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.hero-launch-primary{background:linear-gradient(118deg,#123e3a,#136756 65%,#228d72);border:1px solid #155a4e;
+ box-shadow:0 11px 24px #1d745047,inset 0 1px 0 #ffffff2e}
+.hero-launch-primary:hover{box-shadow:0 16px 32px #135f4756,inset 0 1px 0 #ffffff40}
+.hero-launch-secondary{background:#fffefaeb;box-shadow:0 7px 18px #2c554016}
+.kicker{color:#1d6c5d;letter-spacing:.19em}
+.demo-narrative,.control-panel,.card,.scene{box-shadow:0 12px 38px #2649350e}
+.demo-narrative{border-radius:16px;background:linear-gradient(100deg,#e6f3e9,#f4f5e9);border:1px solid #c9e0ce}
+.primary-btn,.stage-next{background:linear-gradient(110deg,#17473f,#1a7663)!important;
+ box-shadow:inset 0 1px 0 #ffffff26,0 8px 17px #165d4738;transition:transform .25s var(--atelier-ease),box-shadow .25s}
+.primary-btn:hover,.stage-next:hover{transform:translateY(-2px);box-shadow:0 13px 23px #12563f48}
+
+/* STAGE SET — organic glass, warm shadows, controlled studio spotlight */
+.stage-frame{background:
+ radial-gradient(ellipse at 4% 6%,#cfe8d3c4 0,transparent 42%),
+ radial-gradient(ellipse at 95% 95%,#e6e0f4ad 0,transparent 36%),
+ linear-gradient(140deg,#f8f8f0,#edf3eb 48%,#faf8f3)}
+.stage-frame:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
+ background:repeating-linear-gradient(90deg,#bdc8b30e 0 1px,transparent 1px 42px),
+ radial-gradient(#536c672b .8px,transparent .8px);background-size:auto,19px 19px}
+.stage-shell{position:relative;z-index:1}
+.stage-title-wrap h2{letter-spacing:-.062em;text-shadow:0 1px 0 #fff}
+.stage-title-wrap h2 em{background:linear-gradient(105deg,#117565,#279c83);background-clip:text;-webkit-background-clip:text;color:transparent}
+.stage-brand-mark{border-radius:14px}
+.stage-banner{background:linear-gradient(110deg,#e1f3e5,#edf6ec);box-shadow:0 6px 20px #28553b0b;backdrop-filter:blur(12px)}
+.stage-current-chapter{font:800 10px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ padding:5px 8px;border-radius:8px;background:#ffffffaf;color:#477267;letter-spacing:.09em;white-space:nowrap}
+.stage-current-chapter b{font-size:16px;letter-spacing:0;color:#155a4b}
+.stage-classroom{background:linear-gradient(170deg,#ffffffeb,#fbfefa);box-shadow:0 20px 52px #25523b18,inset 0 1px 0 white;border:1px solid #d4e3d8}
+.stage-room{isolation:isolate;box-shadow:inset 0 2px 0 #ffffffab,0 8px 26px #30583b12;
+ background:linear-gradient(170deg,#f3fbf3,#e1efe4 74%,#d2e7d9)}
+.stage-room.is-unpaid{background:linear-gradient(170deg,#f7f5fd,#eee9f7 73%,#e2dcf1)}
+.stage-room:before{content:"";position:absolute;left:-16%;right:-16%;bottom:10%;height:43%;z-index:0;pointer-events:none;
+ background:linear-gradient(180deg,#ffffff82,#d3ded177),repeating-linear-gradient(90deg,#d7dfcb3a 0 1px,transparent 1px 21%);
+ transform:perspective(420px) rotateX(53deg) scale(1.5);transform-origin:bottom;opacity:.48}
+.stage-room:after{display:none}
+.studio-room-decor{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.studio-lightbeam{position:absolute;right:0;top:18%;height:68%;width:56%;clip-path:polygon(40% 0,100% 0,100% 100%,0 75%);
+ background:linear-gradient(135deg,#fff8df94,#fff7df15);mix-blend-mode:screen;opacity:.43;animation:studioLightBreath 10s ease-in-out infinite}
+.studio-window{position:absolute;right:6%;top:20%;width:37%;height:19%;border:5px solid #fffef8;border-radius:7px;
+ background:linear-gradient(#9bcbd1,#d2ebe7 55%,#9cbba7 56%);box-shadow:inset 0 0 0 1px #accfbd,0 7px 18px #3a6e4d20;overflow:hidden;
+ transform:perspective(340px) rotateY(-7deg)}
+.is-unpaid .studio-window{background:linear-gradient(#bdc8e3,#e8e6f9 55%,#bbc6c7 56%)}
+.studio-window:before{content:"";position:absolute;left:48%;width:5px;height:100%;background:#fffff6;z-index:2}
+.studio-window:after{content:"";position:absolute;top:47%;left:0;right:0;height:4px;background:#fffff6;z-index:2}
+.studio-sun{position:absolute;width:22px;height:22px;right:18%;top:12%;border-radius:50%;background:#fff2b9;box-shadow:0 0 26px #fff5cc}
+.studio-cloud{position:absolute;left:-2%;top:20%;width:31px;height:10px;border-radius:50px;background:#f8fdfbaa;
+ box-shadow:9px -6px 0 3px #f8fdfb99;animation:studioCloud 22s ease-in-out infinite}
+.studio-poster{position:absolute;left:6%;top:21%;width:48px;height:43px;border-radius:4px;border:4px solid #f1dec3;background:#fff9ea;
+ box-shadow:0 4px 10px #5e684c19;transform:rotate(-8deg);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.studio-poster b{font:italic 17px Georgia,serif;color:#4c8474}.studio-poster small{font:10px Georgia,serif;color:#a17a50}
+.studio-hanging-light{position:absolute;top:0;left:43%;height:21%;width:2px;background:#adb8ae}
+.studio-hanging-light span{display:block;position:absolute;bottom:-2px;left:-12px;border-radius:55% 55% 20% 20%;width:26px;height:17px;
+ background:linear-gradient(#f3e5c0,#ccb998);box-shadow:0 5px 17px #fff0ae7a}
+.studio-books{position:absolute;left:5%;bottom:17%;width:42px;height:6px;border-radius:3px;background:#b78c62}
+.studio-books i{position:absolute;bottom:5px;width:7px;height:24px;background:#6eab8f;left:4px;border-radius:2px 2px 0 0;transform:rotate(-5deg)}
+.studio-books i:nth-child(2){left:13px;height:21px;background:#dfaf74;transform:rotate(3deg)}
+.studio-books i:nth-child(3){left:21px;height:29px;background:#9489bf;transform:rotate(-6deg)}
+.studio-books i:nth-child(4){left:30px;height:17px;background:#a7c1bd;transform:rotate(5deg)}
+.studio-plant{position:absolute;right:3%;bottom:16%;width:37px;height:66px}
+.studio-plant b{position:absolute;bottom:0;left:8px;width:23px;height:23px;background:linear-gradient(90deg,#b88259,#e4ad7a);
+ clip-path:polygon(0 0,100% 0,86% 100%,13% 100%)}
+.studio-plant i{position:absolute;bottom:22px;left:18px;width:18px;height:37px;border-radius:100% 0 100% 0;
+ transform-origin:bottom;background:#569d73;transform:rotate(-26deg);animation:studioLeafA 7s ease-in-out infinite}
+.studio-plant i:nth-child(2){background:#7aae83;transform:rotate(38deg);animation:studioLeafB 8s ease-in-out infinite}
+.studio-plant i:nth-child(3){bottom:34px;left:14px;width:13px;height:30px;background:#347c66;transform:rotate(3deg);animation-delay:-3s}
+.studio-sparkle{position:absolute;right:43%;top:36%;font-size:13px;color:#e6bb798c;animation:studioTwinkle 7s ease-in-out infinite}
+.stage-chalkboard{background:linear-gradient(126deg,#14564c,#207567);
+ border:3px solid #dfc6a0;box-shadow:0 8px 16px #184f3c31,inset 0 2px 0 #ffffff24;overflow:hidden}
+.stage-chalkboard:after{content:"";position:absolute;top:-55%;left:-50%;width:80%;height:240%;background:#ffffff12;transform:rotate(27deg);pointer-events:none}
+.is-unpaid .stage-chalkboard{background:linear-gradient(126deg,#4d4a8d,#7669b4);border-color:#dfc8a5}
+.stage-students{z-index:2}
+.stage-students .stage-kid svg{filter:drop-shadow(0 6px 5px #28513831)}
+.stage-students .stage-kid{transform-origin:center 84%}
+.stage-kid:not([data-excluded="true"]){will-change:auto}
+.stage-room-foot{position:relative;z-index:2;background:#ffffffb4;border:1px solid #ffffff81;border-radius:10px;padding:7px 10px;backdrop-filter:blur(7px)}
+.stage-room-foot strong{font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.stage-sample-flow{background:linear-gradient(100deg,#f8fbf8,#f0f6ef);box-shadow:inset 0 1px 0 #fff}
+.stage-analysis{gap:10px}
+.stage-metric{position:relative;isolation:isolate;overflow:hidden;border:1px solid #27534e;
+ background:
+ radial-gradient(ellipse at 81% 26%,#30655e7a 0,transparent 52%),
+ radial-gradient(ellipse at 8% 90%,#103b42 0,transparent 40%),
+ linear-gradient(135deg,#172d34,#143f40);
+ box-shadow:0 17px 38px #0e3e3933,inset 0 1px 0 #ffffff26}
+.stage-metric:before{content:"";position:absolute;width:330px;height:330px;right:-120px;top:-180px;z-index:-1;
+ border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 47px #ffffff05,0 0 0 94px #ffffff04}
+.stage-metric:after{content:"";position:absolute;width:210px;height:210px;bottom:-145px;left:-60px;border-radius:50%;
+ border:1px solid #f0c68d24;box-shadow:0 0 0 35px #ffffff05;pointer-events:none}
+.metric-sheen{pointer-events:none;position:absolute;inset:0;background:linear-gradient(117deg,transparent 22%,#ffffff08 39%,transparent 52%);
+ transform:translateX(-100%);animation:metricSheen 16s ease-in-out infinite}
+.stage-metric-number{position:relative;z-index:1;font-size:clamp(66px,7.7vh,128px);
+ text-shadow:0 2px 26px #e3f9e124;filter:drop-shadow(0 5px 10px #00000029)}
+.stage-metric-number.is-negative{color:#ffc18b;text-shadow:0 0 28px #ffc18b29}
+.stage-meter-marker{background:linear-gradient(#ffe1ab,#e5a05f);box-shadow:0 0 0 5px #edbc822c,0 0 15px #f5bf83a0}
+.stage-means>div{background:linear-gradient(160deg,#ffffff1a,#ffffff08);border-color:#ffffff32}
+.stage-means b{letter-spacing:-.055em}
+.stage-proof{background:linear-gradient(115deg,#fff,#f7fbf8);box-shadow:0 7px 18px #26573d12,inset 0 1px 0 #fff}
+.stage-proof-title b{color:#215e50}
+.stage-equation strong,.stage-equation b{font-variant-numeric:tabular-nums}
+.stage-evidence{background:linear-gradient(110deg,#e7f4e8,#f0f5ec);border-color:#cddfcf;box-shadow:0 5px 15px #2364450c}
+.stage-bottom{background:#fffffff0;box-shadow:0 13px 32px #2e543a20,inset 0 1px 0 white;backdrop-filter:blur(13px)}
+.stage-next{background:linear-gradient(118deg,#123f39,#1f705e)!important}
+.stage-frame[data-phase="1"] .stage-metric{box-shadow:0 17px 38px #0e3e3933,inset 0 1px 0 #ffffff26,0 0 0 2px #eab47e39}
+.stage-frame[data-phase="1"] .stage-current-chapter{background:#fff3df;color:#a36527}
+.stage-frame[data-phase="1"] .stage-current-chapter b{color:#98551e}
+.stage-frame[data-phase="1"] .stage-metric-number{animation:statReveal .75s var(--atelier-ease)}
+/* ATLAS visual design — keep all 395 glyphs individually inspectable */
+.atlas-group{position:relative;background:linear-gradient(150deg,#fbfefb,#eaf7ed);box-shadow:inset 0 1px 0 #fff,0 8px 17px #285b4112}
+.atlas-group.atlas-unpaid{background:linear-gradient(150deg,#fffefe,#f2edfa)}
+.atlas-group svg{filter:drop-shadow(0 1px 0 #ffffff92)}
+.atlas-chart-head b{background:#ffffffbd;border:1px solid #e1eae3;border-radius:99px;padding:3px 7px}
+.atlas-dot.paid{fill:#218f7d}.atlas-dot.unpaid{fill:#7a6fbd}.atlas-dot.zero{fill:#e6a255;filter:drop-shadow(0 0 2px #ffda99)}
+.atlas-dot.excluded{fill:#c0c7c3;stroke:#9cb3a6}
+.atlas-engine{background:linear-gradient(115deg,#f7faf6,#eaf4e9);
+ border:1px solid #cddfcf;box-shadow:inset 0 1px 0 #ffffffc2,0 7px 16px #305e3c13}
+.atlas-play,.director-btn{transition:transform .25s var(--atelier-ease),box-shadow .25s}
+.atlas-play:hover,.director-btn:hover{transform:translateY(-1px);box-shadow:0 6px 13px #205b3d23}
+.atlas-trail{overflow:visible}
+.atlas-record{box-shadow:0 7px 17px #2d684221}
+@keyframes atelierHeroGlint{0%,54%,100%{transform:translateX(-120%)}75%{transform:translateX(120%)}}
+@keyframes studioLightBreath{0%,100%{opacity:.24}50%{opacity:.54}}
+@keyframes studioCloud{0%,100%{translate:-4px 0}50%{translate:20px 0}}
+@keyframes studioLeafA{0%,100%{rotate:-3deg}50%{rotate:5deg}}
+@keyframes studioLeafB{0%,100%{rotate:3deg}50%{rotate:-6deg}}
+@keyframes studioTwinkle{0%,100%{opacity:.15;transform:scale(.74)}50%{opacity:.85;transform:scale(1.15)}}
+@keyframes metricSheen{0%,60%,100%{transform:translateX(-100%)}78%{transform:translateX(130%)}}
+@keyframes statReveal{from{opacity:.35;filter:blur(5px);transform:translateY(11px)}to{opacity:1;filter:none;transform:translateY(0)}}
+@media(max-width:1100px){
+ .hero h1{font-size:clamp(36px,5vw,60px)}
+ .stage-room .studio-window{border-width:3px}.stage-room .studio-poster{scale:.7;transform-origin:top left}
+}
+@media(max-width:650px){
+ .hero{padding:16px;border-radius:18px}.hero:before{width:280px;height:280px;right:-110px;top:-160px}
+ .stage-current-chapter{font-size:8px;padding:3px}.stage-current-chapter b{font-size:12px}
+ .stage-room .studio-window{top:24%;width:33%;height:16%;border-width:2px}
+ .stage-room .studio-books{scale:.68;transform-origin:bottom left}
+ .stage-room .studio-plant{scale:.62;transform-origin:bottom right}
+ .stage-room .studio-poster{scale:.56}
+ .stage-room .studio-hanging-light{display:none}
+ .studio-lightbeam{opacity:.2}
+ .stage-room-foot{padding:5px 6px}
+}
+body.motion-off .studio-room-decor *,body.motion-off .hero:after,body.motion-off .metric-sheen{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+ .studio-room-decor *, .hero:after, .metric-sheen,
+ .stage-frame[data-phase="1"] .stage-metric-number{animation:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1142,7 +1334,7 @@ body.director-active .stage-banner{border-color:#c4d4ac}
    <div class="stage-actions"><button id="directorBtn" class="director-btn" aria-pressed="false" title="Play or stop a guided 20-second statistics story">▶ Guided premiere</button><button id="atlasToggle" class="atlas-toggle" aria-pressed="false" title="Switch classroom to a live dot plot of all 395 real records">◉ Data Atlas</button><button id="stageMotion" class="stage-motion" aria-pressed="false">⏸ Pause motion</button><span class="stage-pager" id="stagePager">01 / 03</span><button id="stageClose" class="stage-close" aria-label="Exit presentation stage">✕ <span>Exit stage</span></button></div>
   </div>
   <div class="stage-banner">
-    <span class="stage-signal" aria-hidden="true"></span><div><b id="stageHeadline">Start with every recorded grade</b><p id="stageSubtitle">395 original student records · 181 with paid classes · 214 without</p></div>
+    <span class="stage-signal" aria-hidden="true"></span><span class="stage-current-chapter">ACT <b id="stageActNumber">01</b></span><div><b id="stageHeadline">Start with every recorded grade</b><p id="stageSubtitle">395 original student records · 181 with paid classes · 214 without</p></div>
     <span class="stage-source">SOURCE: CORTEZ & SILVA (2008)</span><div class="director-progress" id="directorProgress" hidden><i></i></div>
   </div>
   <div class="stage-grid">
@@ -1150,11 +1342,29 @@ body.director-active .stage-banner{border-color:#c4d4ac}
      <div class="stage-group-head"><span id="stageViewTitle">01 / LIVE CLASSROOM · 12 ILLUSTRATED RECORDS</span><span id="stageIncluded">395 students included</span></div>
      <div class="stage-rooms">
       <article class="stage-room is-paid">
+       <div class="studio-room-decor" aria-hidden="true">
+         <div class="studio-lightbeam"></div>
+         <div class="studio-window"><span class="studio-sun"></span><span class="studio-cloud"></span><i></i></div>
+         <div class="studio-poster"><b>G3</b><small>Σ / n</small></div>
+         <div class="studio-hanging-light"><span></span></div>
+         <div class="studio-books"><i></i><i></i><i></i><i></i></div>
+         <div class="studio-plant"><i></i><i></i><i></i><b></b></div>
+         <div class="studio-sparkle">✦</div>
+       </div>
        <div class="stage-chalkboard"><div><small>GROUP A</small><strong>PAID TUITION</strong></div><div class="stage-headcount"><b id="stagePaidCount">181</b><span>records</span></div></div>
        <div id="stagePaidStudents" class="stage-students" aria-label="Illustrated paid student records. Press one to inspect the recorded final grade."></div>
        <div class="stage-room-foot"><span>Mean final grade</span><strong id="stagePaidAverage">10.92</strong></div>
       </article>
       <article class="stage-room is-unpaid">
+       <div class="studio-room-decor" aria-hidden="true">
+         <div class="studio-lightbeam"></div>
+         <div class="studio-window"><span class="studio-sun"></span><span class="studio-cloud"></span><i></i></div>
+         <div class="studio-poster"><b>G3</b><small>Σ / n</small></div>
+         <div class="studio-hanging-light"><span></span></div>
+         <div class="studio-books"><i></i><i></i><i></i><i></i></div>
+         <div class="studio-plant"><i></i><i></i><i></i><b></b></div>
+         <div class="studio-sparkle">✦</div>
+       </div>
        <div class="stage-chalkboard"><div><small>GROUP B</small><strong>NO PAID TUITION</strong></div><div class="stage-headcount"><b id="stageUnpaidCount">214</b><span>records</span></div></div>
        <div id="stageUnpaidStudents" class="stage-students" aria-label="Illustrated no-paid student records. Press one to inspect the recorded final grade."></div>
        <div class="stage-room-foot"><span>Mean final grade</span><strong id="stageUnpaidAverage">9.99</strong></div>
@@ -1204,7 +1414,7 @@ body.director-active .stage-banner{border-color:#c4d4ac}
     <section class="stage-analysis" aria-label="Live statistical interpretation">
      <div class="stage-metric">
       <div class="stage-metric-label">MEAN G3 DIFFERENCE <small>PAID − NO PAID</small></div>
-      <div class="stage-metric-number" id="stageGap">+0.94</div>
+      <div class="stage-metric-number" id="stageGap">+0.94</div><div class="metric-sheen" aria-hidden="true"></div>
       <div class="stage-metric-unit">marks out of 20</div>
       <div class="stage-meter" aria-label="Mean grade gap on minus two to plus two scale">
        <div class="stage-meter-center"></div><div class="stage-meter-marker" id="stageMeterMarker" style="left:73.4%"></div>
@@ -1696,6 +1906,7 @@ function atlasSetRemoved(value){
  put('stageTakeaway',n===0?'All 395 recorded grades included. Drag or play the sensitivity analysis to observe the impact of zeros.':n===38?'38 zeros excluded. Both sums stay fixed, and the mean gap reverses from +0.94 to −0.19.':'This sample includes '+counts[0]+' paid and '+counts[1]+' no-paid students. Grade totals remain unchanged while denominators shrink.');
  put('stageOtherGap',n===0?'?':n===38?'−0.19':'…');
  put('stagePager',String(n).padStart(2,'0')+' / 38');
+ put('stageActNumber',n===38?'02':'01');
  if(atlasMeta.selected)atlasSelect(atlasMeta.selected.g,atlasMeta.selected.index);
 }
 function atlasPlay(){
@@ -1764,6 +1975,8 @@ function buildStage(){
 function refreshStage(st){
  const p=st[0],u=st[1],diff=p.mean-u.mean,sampleSize=p.count+u.count,phase=state.step;
  put('stagePager',('0'+(phase+1))+' / 03');
+ put('stageActNumber',String(phase+1).padStart(2,'0'));
+ el('stageFrame').dataset.phase=String(phase);
  put('stageHeadline',phase===0?'Start with every recorded grade':phase===1?'The reveal: sample selection reverses the gap':'What-if: choose different subsets of original records');
  put('stageSubtitle',phase===0?'395 original records: 181 paid, 214 no paid':phase===1?'38 recorded zeros excluded: 8 paid and 30 no paid':'Descriptive exploration only — not another published test');
  put('stageIncluded',sampleSize+' students included');
