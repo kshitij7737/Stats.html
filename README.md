@@ -8,7 +8,7 @@ A zero-dependency, single-file HTML classroom demonstration accompanying the pap
 ## Demonstration order (about 60–90 seconds)
 1. Open the live link on a laptop. Use **⛶ Present** for a distraction-free screen. Tap **Presenter notes** for optional speaking prompts.
 2. Start with **All 395 records**. Show **181 paid**, **214 no paid** and a paid-minus-unpaid average grade difference of **+0.94/20**.
-3. Press **Remove the 38 zeros**. The numbers become **173 paid** and **184 no paid**. The average difference moves to **−0.19/20**. Individual G3 values do not change; the included records do.
+3. Press **Remove the 38 zeros** to reveal the hidden second comparison, and watch representative zero-grade students fade. The numbers become **173 paid** and **184 no paid**. The average difference moves to **−0.19/20**. Individual G3 values do not change; the included records do.
 4. Optional: press **Explore student counts**. Drag the group sliders to select different numbers of the original recorded students. This is a **teaching illustration, not the study’s formal result**. Formal test results are hidden in this mode.
 5. Optionally adjust the **pass mark** slider. It updates pass-rate classifications only, not the mean-grade comparison. The study's pass definition is G3 ≥ 10.
 
@@ -30,6 +30,14 @@ The groups were **not randomized**. The records cannot tell us why any zero was 
 
 ### Visual design notes
 The 12 large animated student illustrations are **representative vector artwork**, not photographs or one-to-one representations of the data. The expandable **record gallery** contains exactly **395 individual icons**, one per record. All graphics are drawn locally with SVG/CSS; no external animation services, tracking scripts, or network requests are needed.
+
+### What is new in the studio edition
+- **Reveal-on-click comparison**: the filtered mean gap stays hidden until the sample changes.
+- **Student spotlights**: tap any of the 12 illustrated students to inspect one actual grade record and its inclusion status. The illustrated characters are not photographs.
+- **Motion-aware exclusion sequence**: fades selected zero-grade spotlight figures and explains all 38 excluded records (8 paid; 30 not paid).
+- **Zero-rate comparison**: visualises 4.4% vs 14.0% on a clearly stated 0–20% bar scale.
+- **What-if explorer**: samples the real records in a fixed, shuffled order; counts, means and pass rates recompute while statistical inference is hidden.
+- **Motion control**: Pause motion on desktop; system reduced-motion preferences are always respected.
 
 ### Controls
 - **Next scene:** Arrow Right or Space
