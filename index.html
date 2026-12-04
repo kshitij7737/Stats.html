@@ -1009,6 +1009,26 @@ body.motion-off .studio-room-decor *,body.motion-off .hero:after,body.motion-off
  .stage-frame[data-phase="1"] .stage-metric-number{animation:none!important;transition:none!important}
 }
 
+
+/* Illustrated personalities: subtle character acting rather than restless bouncing */
+.stage-students .stage-kid:nth-child(2n) svg .head-group{animation-delay:-2.25s;animation-duration:6.9s}
+.stage-students .stage-kid:nth-child(3n) svg .wave-arm{animation-duration:7.2s;animation-delay:-2.4s}
+.stage-students .stage-kid:nth-child(4n) svg .pencil{animation-duration:2.7s;animation-delay:-.8s}
+.stage-students .stage-kid:nth-child(5n) svg .blink-lids{animation-duration:7.4s;animation-delay:-5.1s}
+.stage-students .stage-kid:not([data-excluded="true"]):focus-visible svg{filter:drop-shadow(0 0 7px #d2a85b)}
+.stage-frame .stage-kid:not([data-excluded="true"]):hover svg .head-group{animation-duration:2.9s}
+@media(prefers-reduced-motion:reduce){.stage-students .stage-kid svg *{animation:none!important}}
+
+
+/* High-contrast editorial title safeguard (tested against Chromium) */
+.stage-title-wrap h2 em{background:none!important;background-image:none!important;
+ -webkit-background-clip:initial!important;background-clip:initial!important;
+ color:#126c5e!important;-webkit-text-fill-color:#126c5e!important;
+ text-shadow:0 1px 0 #f3faf4!important;position:relative;z-index:1}
+.stage-title-wrap h2 em:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;
+ background:linear-gradient(90deg,#257e69,#d9b179);opacity:.6;transform:scaleX(.92);transform-origin:center}
+@media(max-width:650px){.stage-title-wrap h2 em:after{height:2px}}
+
 </style>
 </head>
 <body>
@@ -1472,28 +1492,33 @@ function studentSvg(n,g){
   '<path d="M39 42 Q35 23 50 22 Q69 10 80 29 L80 43 Q75 34 66 32 L58 39 46 33Z" fill="'+hair+'"/>',
   '<path d="M39 42 Q35 19 58 19 Q82 16 82 43 L77 39 Q69 25 59 32 Q47 26 44 40Z" fill="'+hair+'"/>'
  ][hairType];
+ const hairShine=n%2===0?'<path d="M48 27Q58 21 70 28" stroke="#ffffff45" stroke-width="2" fill="none" stroke-linecap="round"/>':'<path d="M43 34Q46 26 52 23" stroke="#ffffff38" stroke-width="2" fill="none" stroke-linecap="round"/>';
+ const faceDetail=n%5===1?'<g fill="#854e41" opacity=".50"><circle cx="48" cy="51" r=".65"/><circle cx="51" cy="52" r=".65"/><circle cx="71" cy="51" r=".65"/></g>':n%5===3?'<path d="M53 57Q60 61 67 57" stroke="#a65e56" stroke-width="1.1" fill="none" stroke-linecap="round"/>':'';
+ const cheekTone=n%3===0?'#e3a296':'#d98c7d';
+ const badge=n%3===0?'<circle cx="74" cy="86" r="3.5" fill="#f3d99d" stroke="#ffffff91" stroke-width=".9"/><path d="M73 86h2m-1-1v3" stroke="#5a8f75" stroke-width=".7"/>':n%3===1?'<path d="M69 81h10v8h-10z" fill="#ffffff3b"/><path d="M71 83h6" stroke="#ffffff80" stroke-width=".8"/>':'<path d="M70 85h8" stroke="#ffffff75" stroke-width="2" stroke-linecap="round"/>';
+ const deskSketch=n%4===0?'<path d="M24 103h15m-13 2h8" stroke="#dbe2ca" stroke-width="1"/>':n%4===1?'<circle cx="27" cy="98" r="2.1" fill="#f6dca8"/><path d="M24 103h12" stroke="#fff6d6" stroke-width="1"/>':n%4===2?'<rect x="25" y="99" width="8" height="5" rx="1" fill="#a7c3b7"/><path d="M27 100h4" stroke="#fff" stroke-width=".6"/>':'';
  const glasses=n%5===2?'<g fill="none" stroke="#3c4345" stroke-width="1.7"><circle cx="52" cy="46" r="6.6"/><circle cx="69" cy="46" r="6.6"/><path d="M58 46H63"/></g>':'';
  const deskExtras=n%3===1?'<rect x="18" y="94" width="17" height="9" rx="2" fill="#eee1bf" stroke="#b9ac97"/><path d="M23 96h10m-10 3h8" stroke="#c3a978" stroke-width="1"/>':n%3===2?'<rect x="15" y="95" width="18" height="6" rx="2" fill="#91aaa5"/><path d="M18 98h12" stroke="#dae4d5" stroke-width="1"/>':'';
  const book=n%2===0?'<path d="M44 99 Q54 96 60 100 Q70 96 80 99 L79 106 Q68 103 60 107 Q53 103 43 106Z" fill="#fffaea" stroke="#a6b9af" stroke-width="1.2"/><path d="M60 100V107" stroke="#a6b9af"/>':'<rect x="47" y="99" width="33" height="7" rx="2" fill="#fff8ea" stroke="#c7d7cc"/>';
  return '<svg viewBox="0 0 120 129" xmlns="http://www.w3.org/2000/svg" role="presentation">'+
  '<ellipse cx="60" cy="124" rx="42" ry="4" fill="#1e3b3320"/>'+
  '<rect x="31" y="64" width="59" height="46" rx="15" fill="#a5bdb4" opacity=".72"/>'+
- '<g class="chest-group"><path d="M38 96 Q40 73 53 69 L69 69 Q82 73 84 96V109H38Z" fill="'+shirt+'"/><path d="M45 92Q59 88 77 92" stroke="#ffffff22" stroke-width="1.5" fill="none"/></g>'+
+ '<g class="chest-group"><path d="M38 96 Q40 73 53 69 L69 69 Q82 73 84 96V109H38Z" fill="'+shirt+'"/><path d="M45 92Q59 88 77 92" stroke="#ffffff2d" stroke-width="1.5" fill="none"/><path d="M40 91Q41 75 49 73" stroke="#ffffff26" stroke-width="2" fill="none"/>'+badge+'</g>'+
 
  '<path d="M55 69L60 77 65 69" stroke="#ffffff9a" stroke-width="2" fill="none"/>'+
  '<path d="M40 76Q26 83 32 98L43 101" stroke="'+skin+'" stroke-width="10" fill="none" stroke-linecap="round"/>'+
  '<g class="wave-arm"><path d="M81 75 Q94 80 88 101" stroke="'+skin+'" stroke-width="10" fill="none" stroke-linecap="round"/></g>'+
  '<rect x="55" y="62" width="11" height="14" rx="4" fill="'+skin+'"/>'+
  '<g class="head-group"><ellipse cx="40" cy="46" rx="4.2" ry="7" fill="'+skin+'"/><ellipse cx="81" cy="46" rx="4.2" ry="7" fill="'+skin+'"/>'+
- '<ellipse cx="60" cy="46" rx="21" ry="23" fill="'+skin+'"/>'+hairShape+accessory+
+ '<ellipse cx="60" cy="46" rx="21" ry="23" fill="'+skin+'"/>'+hairShape+hairShine+accessory+
  '<path d="M48 42Q53 39 57 42M64 42Q69 39 73 42" stroke="'+hair+'" stroke-width="1.4" stroke-linecap="round" fill="none"/>'+
  '<g class="eye-track"><circle cx="53" cy="46" r="2" fill="#293a3a"/><circle cx="68" cy="46" r="2" fill="#293a3a"/><circle cx="53.5" cy="45.4" r=".55" fill="#ffffff"/><circle cx="68.5" cy="45.4" r=".55" fill="#ffffff"/></g><g class="blink-lids"><path d="M47 46Q53 50 59 46" fill="none" stroke="'+skin+'" stroke-width="6" stroke-linecap="round"/><path d="M62 46Q68 50 74 46" fill="none" stroke="'+skin+'" stroke-width="6" stroke-linecap="round"/></g>'+glasses+
  '<path d="M56 55Q61 59 66 55" stroke="#854c46" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
- '<ellipse cx="46" cy="52" rx="4" ry="2" fill="#db8e7b" opacity=".3"/><ellipse cx="74" cy="52" rx="4" ry="2" fill="#db8e7b" opacity=".3"/></g>'+
+ '<ellipse cx="46" cy="52" rx="4" ry="2" fill="'+cheekTone+'" opacity=".34"/><ellipse cx="74" cy="52" rx="4" ry="2" fill="'+cheekTone+'" opacity=".34"/>'+faceDetail+'</g>'+
  '<rect x="8" y="101" width="104" height="9" rx="4" fill="#bc8f67"/>'+
  '<rect x="13" y="107" width="94" height="5" rx="2" fill="#a77955"/>'+
  '<rect x="18" y="110" width="7" height="17" rx="2" fill="#b78963"/><rect x="96" y="110" width="7" height="17" rx="2" fill="#b78963"/>'+
- deskExtras+book+'<path class="pen-scribble" d="M49 103l8 0m5 0h9" stroke="#829ea6" stroke-width=".65"/>'+'<g class="pencil"><path d="M85 95L91 103" stroke="#d6a54c" stroke-width="2.6" stroke-linecap="round"/><path d="M90 102L93 106" stroke="#3b3b3b" stroke-width="1.4"/></g></svg>';
+ deskExtras+deskSketch+book+'<path class="pen-scribble" d="M49 103l8 0m5 0h9" stroke="#829ea6" stroke-width=".65"/>'+'<g class="pencil"><path d="M85 95L91 103" stroke="#d6a54c" stroke-width="2.6" stroke-linecap="round"/><path d="M90 102L93 106" stroke="#3b3b3b" stroke-width="1.4"/></g></svg>';
 }
 const spotlightRecords=allRecords.map((records,g)=>{
   const zeros=records.filter(r=>r.grade===0);
