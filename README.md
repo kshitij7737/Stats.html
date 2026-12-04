@@ -1,0 +1,45 @@
+# Who Counts in the Classroom?
+### Group 1 · Statistics · Interactive Presentation Companion
+
+**Live classroom:** https://kshitij7737.github.io/Stats.html/
+
+A zero-dependency, single-file HTML classroom demonstration accompanying the paper **Extra Paid Mathematics Classes and Final Grades**. It contains the original 395 G3 grade values, an animated illustrated classroom, two comparisons from the paper, and an explicitly separate exploratory sample-size tool.
+
+## Demonstration order (about 60–90 seconds)
+1. Open the live link on a laptop. Use **⛶ Present** for a distraction-free screen. Tap **Presenter notes** for optional speaking prompts.
+2. Start with **All 395 records**. Show **181 paid**, **214 no paid** and a paid-minus-unpaid average grade difference of **+0.94/20**.
+3. Press **Remove the 38 zeros**. The numbers become **173 paid** and **184 no paid**. The average difference moves to **−0.19/20**. Individual G3 values do not change; the included records do.
+4. Optional: press **Explore student counts**. Drag the group sliders to select different numbers of the original recorded students. This is a **teaching illustration, not the study’s formal result**. Formal test results are hidden in this mode.
+5. Optionally adjust the **pass mark** slider. It updates pass-rate classifications only, not the mean-grade comparison. The study's pass definition is G3 ≥ 10.
+
+### Verified source facts
+
+| Statistic | All recorded grades | Positive final grades only |
+|---|---:|---:|
+| Total records | 395 | 357 |
+| Paid tuition records | 181 | 173 |
+| No paid tuition records | 214 | 184 |
+| Paid minus unpaid mean G3 | +0.94 | −0.19 |
+| Welch p-value | 0.038 | 0.585 |
+| 95% confidence interval for mean gap | [0.053, 1.821] | [−0.857, 0.484] |
+
+Recorded zeros: **8** in paid tuition and **30** without paid tuition.
+
+### Key scientific caveat
+The groups were **not randomized**. The records cannot tell us why any zero was recorded. Removing zero scores conditions on the observed outcome and can introduce selection bias. None of the group differences establish that paid classes *caused* the observed marks.
+
+### Visual design notes
+The 12 large animated student illustrations are **representative vector artwork**, not photographs or one-to-one representations of the data. The expandable **record gallery** contains exactly **395 individual icons**, one per record. All graphics are drawn locally with SVG/CSS; no external animation services, tracking scripts, or network requests are needed.
+
+### Controls
+- **Next scene:** Arrow Right or Space
+- **Previous scene:** Arrow Left
+- **Reset:** R
+- **Presentation mode:** F
+- **Presenter notes:** on-screen button
+- **Reduced motion:** follows system accessibility preference
+
+## Dataset and authors
+Dataset: Student Performance mathematics records from Portuguese secondary schools, made available via Kaggle/UCI. Original source: Cortez & Silva (2008). Presentation team: Kshitij Taluja, Sahaja D., Devansh Chhabria, Aliston Laiju.
+
+For the paper, data, workbook and notebook, see [the full research repository](https://github.com/kshitij7737/learning-comparison-paid-classes).
