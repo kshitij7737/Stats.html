@@ -503,6 +503,15 @@ body.presentation .scene-tip{margin-top:6px}
 @keyframes formulaHighlight{0%,100%{box-shadow:0 0 0 0 #d3a16d00}45%{box-shadow:0 0 0 3px #daa96b55}}
 @media(max-width:570px){.ticket-line{grid-template-columns:85px minmax(0,1fr);gap:5px}.ticket-name{font-size:8px}.zero-ticket{min-width:15px;height:17px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.zero-ticket,.app[data-step="1"] .math-proof{animation:none!important}}
+
+/* Keep published statistics separate from illustrative sub-sampling */
+.app[data-step="2"] .before-after{display:none}
+.app[data-step="2"] .filter-story .ticket-caption{font-weight:700}
+.app[data-step="2"] .math-proof{border-color:#d1c79f;background:#faf8ef}
+.app[data-step="2"] .math-info{color:#a17336}
+/* Accessible emphasis never relies on colour alone */
+.app[data-step="1"] .math-proof-heading h3:after{content:" · updated";font-size:11px;color:#276f5d;font-family:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){.app[data-step="1"] .math-proof-heading h3:after{content:" · updated"}}
 </style>
 </head>
 <body>
@@ -1018,7 +1027,7 @@ el('presentBtn').addEventListener('click',()=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey)return;
- if(e.target&&['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+ if(e.target&&['INPUT','TEXTAREA','SELECT','SUMMARY','A'].includes(e.target.tagName))return;
  if(e.target&&e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;
  if(e.key==='ArrowRight'||(e.key===' '&&(!e.target||e.target.tagName!=='BUTTON'))){e.preventDefault();enterStep(state.step+1)}
  else if(e.key==='ArrowLeft'){e.preventDefault();enterStep(state.step-1)}
