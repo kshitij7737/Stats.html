@@ -698,6 +698,20 @@ body.stage-active{overflow:hidden}
 @media(max-width:500px){.stage-top{gap:7px}.stage-title-wrap h2{font-size:29px}.stage-brand strong{font-size:11px}.stage-brand small{font-size:9px}.stage-close span{display:none}.stage-source{display:none}.stage-rooms{gap:5px}.stage-room{padding:5px}.stage-classroom{padding:8px;min-height:330px}.stage-room{min-height:260px}.stage-chalkboard{padding:6px}.stage-chalkboard strong{font-size:10px}.stage-headcount b{font-size:18px}.stage-students .stage-kid{width:min(100%,58px)}.stage-room-foot{font-size:9px}.stage-room-foot strong{font-size:20px}.stage-sample-flow{padding:7px}.stage-bottom{display:block}.stage-advance{justify-content:space-between;flex-wrap:wrap;margin-top:11px}.stage-advance button{flex:1;font-size:11px}.stage-evidence p{font-size:12px}.stage-equation{gap:4px;grid-template-columns:8px 46px 1fr 12px .6fr 12px 1fr}.stage-equation strong{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.stage-frame *{animation:none!important;transition:none!important}}
 
+
+.stage-motion{border:1px solid #c0d7ca;background:#e8f2e9;color:#276556;border-radius:100px;padding:9px 12px;font-size:11px;font-weight:800;white-space:nowrap}
+.stage-motion[aria-pressed="true"]{background:#255b4f;color:white}
+.stage-kid{border:0;background:transparent;padding:0;cursor:pointer}
+.stage-kid:hover:not([data-excluded="true"]){filter:drop-shadow(0 4px 8px #2d836d55);scale:1.035}
+.stage-kid:focus-visible{outline:3px solid #ebad55;outline-offset:1px;border-radius:9px}
+.stage-classroom{position:relative}
+.stage-record-note[hidden]{display:none!important}
+.stage-record-note{position:absolute;z-index:10;bottom:70px;left:24px;right:24px;display:flex;gap:10px;justify-content:space-between;align-items:center;background:#fffffff5;border:1px solid #9ec7b5;padding:11px 13px;border-radius:12px;box-shadow:0 9px 28px #2350373b;animation:appear .22s ease}
+.stage-record-note span{font-size:12px;font-weight:800;color:#245d4b}
+.stage-record-note button{border:0;border-radius:30px;padding:4px 8px;background:#e5eee7;color:#276550}
+.stage-verdict{font-size:11px!important;line-height:1.35!important;color:#547b65!important;margin-top:3px!important;font-weight:650!important}
+@media(max-width:500px){.stage-motion{font-size:0;padding:8px}.stage-motion:before{content:"⏸";font-size:16px}.stage-record-note{bottom:65px;left:10px;right:10px}.stage-record-note span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.stage-record-note{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1015,7 +1029,7 @@ body.stage-active{overflow:hidden}
   <div class="stage-top">
    <div class="stage-brand"><span class="stage-brand-mark">G1</span><span><strong>THE STATISTICS LAB</strong><small>Extra paid maths classes • Live evidence</small></span></div>
    <div class="stage-title-wrap"><span class="stage-micro">INTERACTIVE STUDENT PERFORMANCE RESEARCH</span><h2>One dataset. <em>Two conclusions.</em></h2></div>
-   <div class="stage-actions"><span class="stage-pager" id="stagePager">01 / 03</span><button id="stageClose" class="stage-close" aria-label="Exit presentation stage">✕ <span>Exit stage</span></button></div>
+   <div class="stage-actions"><button id="stageMotion" class="stage-motion" aria-pressed="false">⏸ Pause motion</button><span class="stage-pager" id="stagePager">01 / 03</span><button id="stageClose" class="stage-close" aria-label="Exit presentation stage">✕ <span>Exit stage</span></button></div>
   </div>
   <div class="stage-banner">
     <span class="stage-signal" aria-hidden="true"></span><div><b id="stageHeadline">Start with every recorded grade</b><p id="stageSubtitle">395 original student records · 181 with paid classes · 214 without</p></div>
@@ -1040,6 +1054,7 @@ body.stage-active{overflow:hidden}
       <div><b id="stageInitialN">395</b><span>ALL RECORDS</span></div><div class="stage-flow-mid"><span id="stageRemoved">SELECT THE SAMPLE RULE</span><i></i></div>
       <div><b id="stageCurrentN">395</b><span>INCLUDED NOW</span></div>
      </div>
+     <div class="stage-record-note" id="stageRecordNote" role="status" aria-live="polite" hidden><span id="stageRecordText"></span><button id="stageRecordClose" aria-label="Close record inspection">×</button></div>
     </section>
     <section class="stage-analysis" aria-label="Live statistical interpretation">
      <div class="stage-metric">
@@ -1057,7 +1072,7 @@ body.stage-active{overflow:hidden}
       <div class="stage-equation"><span class="stage-eq-dot paid"></span><span>Paid</span><strong id="stagePaidSum">1,977</strong><span>÷</span><b id="stagePaidDenom">181</b><span>=</span><strong id="stagePaidMean">10.92</strong></div>
       <div class="stage-equation"><span class="stage-eq-dot unpaid"></span><span>No paid</span><strong id="stageUnpaidSum">2,137</strong><span>÷</span><b id="stageUnpaidDenom">214</b><span>=</span><strong id="stageUnpaidMean">9.99</strong></div>
      </div>
-     <div class="stage-evidence"><span id="stageResultTag">PUBLISHED WELCH TEST</span><p id="stageEvidence">p = 0.038 · 95% CI [+0.05, +1.82]</p></div>
+     <div class="stage-evidence"><span id="stageResultTag">PUBLISHED WELCH TEST</span><p id="stageEvidence">p = 0.038 · 95% CI [+0.05, +1.82]</p><p class="stage-verdict" id="stageVerdict">Statistical significance does not establish a causal effect.</p></div>
      <div class="stage-sliders" id="stageSliders" hidden>
       <label>Paid selected <b id="stagePaidSlideN">173</b><input type="range" id="stagePaidSlider" min="1" max="173" value="173"/></label>
       <label>No-paid selected <b id="stageUnpaidSlideN">184</b><input type="range" id="stageUnpaidSlider" min="1" max="184" value="184"/></label>
@@ -1349,6 +1364,7 @@ const spoken=[
 function updateSpeaker(){put('speakerText',spoken[state.step]);el('speaker').classList.toggle('visible',state.showNotes);el('guideBtn').setAttribute('aria-pressed',String(state.showNotes))}
 function enterStep(n){
  spotlightOpen=null;
+ stageInspected=null;
  state.step=(n+3)%3;
  state.lab=state.step===2;
  state.positive=state.step!==0;
@@ -1436,15 +1452,28 @@ el('scatterG2').addEventListener('click',()=>{scatterPeriod='g2';paintGrades()})
 
 
 /* Live presentation stage: single-screen proof generated from the existing state. */
+let stageInspected=null;
+function updateStageRecord(){
+ const panel=el('stageRecordNote');
+ if(!stageInspected){panel.hidden=true;return;}
+ const {g,record}=stageInspected;
+ const arr=candidateGroups()[g];
+ const sample=state.lab?arr.slice(0,state.limits[g]):arr;
+ const keep=sample.some(x=>x.index===record.index);
+ put('stageRecordText',groupNames[g]+' · Original G3: '+record.grade+'/20 · '+(keep?'included in this sample':'excluded by sample rule')+(record.grade===0?' · zero reason unknown':''));
+ panel.hidden=false;
+}
 function buildStage(){
  ['paid','unpaid'].forEach((key,g)=>{
   const host=el('stage'+(g?'Unpaid':'Paid')+'Students');
   spotlightRecords[g].forEach((record,i)=>{
-   const fig=document.createElement('div');
-   fig.className='stage-kid';
+   const fig=document.createElement('button');
+   fig.type='button';fig.className='stage-kid';
    fig.innerHTML=studentSvg(i+g*5,g);
    fig.style.animationDelay=(i*.09)+'s';
    fig.title=groupNames[g]+' · original G3 '+record.grade+'/20';
+   fig.setAttribute('aria-label','Inspect actual '+groupNames[g]+' student G3 '+record.grade+'/20');
+   fig.addEventListener('click',()=>{stageInspected={g,record};updateStageRecord()});
    host.appendChild(fig);
   });
  });
@@ -1469,9 +1498,11 @@ function refreshStage(st){
  put('stagePaidMean',p.mean.toFixed(2));put('stageUnpaidMean',u.mean.toFixed(2));
  put('stageProofLabel',phase===2?'These are manually selected actual records':phase===1?'Same sums · smaller denominators':'Total final marks ÷ number of students');
  put('stageResultTag',phase===2?'ILLUSTRATIVE SUBSET · NO INFERENCE':'PUBLISHED WELCH TEST');
+ put('stageVerdict',phase===0?'A statistically significant association is not evidence of a causal effect.':phase===1?'The interval includes zero; Cohen’s d ≈ −0.06. Non-significance does not prove equality.':'No inferential p-value or confidence interval is reported for this illustrative subset.');
  put('stageEvidence',phase===2?'No p-value reported for manual subsets.':phase===0?'p = 0.038 · 95% CI [+0.05, +1.82]':'p = 0.585 · 95% CI [−0.86, +0.48]');
  put('stageTakeaway',phase===0?'All 395 records: the paid group is ahead by 0.94 marks on average. But this is observational data.':phase===1?'With positive grades only, the paid group is behind by 0.19 marks. The grade sums did not change; the number of students did.':'Changing who is included changes the descriptive means. This does not establish what tuition caused.');
  put('stageNext',phase===0?'Remove 38 zeros →':phase===1?'Try changing counts →':'Restart comparison ↺');
+ updateStageRecord();
  el('stageBack').disabled=phase===0;
  el('stageSliders').hidden=phase!==2;
  for(const [g,key] of ['Paid','Unpaid'].entries()){
@@ -1499,10 +1530,20 @@ function toggleStage(){
  el('stageFrame').hidden=false;
  document.body.classList.add('stage-active','presentation');
  el('presentBtn').textContent='✕ Exit stage';
+ el('stageMotion').setAttribute('aria-pressed',String(document.body.classList.contains('motion-off')));
+ put('stageMotion',document.body.classList.contains('motion-off')?'▶ Resume motion':'⏸ Pause motion');
  el('stageNext').focus();
  if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
 }
 el('stageClose').addEventListener('click',closeStage);
+el('stageRecordClose').addEventListener('click',()=>{stageInspected=null;updateStageRecord()});
+el('stageMotion').addEventListener('click',()=>{
+ const off=document.body.classList.toggle('motion-off');
+ el('stageMotion').setAttribute('aria-pressed',String(off));
+ put('stageMotion',off?'▶ Resume motion':'⏸ Pause motion');
+ el('motionBtn').setAttribute('aria-pressed',String(off));
+ put('motionBtn',off?'Resume motion':'Pause motion');
+});
 el('stageNext').addEventListener('click',()=>enterStep(state.step+1));
 el('stageBack').addEventListener('click',()=>enterStep(state.step-1));
 el('stageReset').addEventListener('click',reset);
