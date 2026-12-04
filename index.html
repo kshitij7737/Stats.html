@@ -1096,6 +1096,23 @@ body.motion-off .studio-room-decor *,body.motion-off .hero:after,body.motion-off
 .night-lab .stage-verdict{color:#4c705d!important}
 .night-lab .stage-advance button:not(.stage-next){color:#2b5648}
 @media(max-width:670px){.night-lab .stage-integrity span{color:#b9d4c7}}
+
+/* Final projector-scale detail pass: legible big numbers and expressive students */
+@media(min-width:1500px){
+ .stage-students .stage-kid{width:min(100%,146px)}
+ .stage-chalkboard strong{font-size:18px}
+ .stage-chalkboard small{font-size:11px}
+ .stage-headcount b{font-size:32px}
+ .stage-room-foot{padding:9px 12px;font-size:13px}
+ .stage-room-foot strong{font-size:32px}
+ .stage-group-head{font-size:12px}
+ .stage-metric-number{font-size:clamp(90px,9.2vh,135px)}
+ .stage-equation strong{font-size:26px}
+ .stage-equation b{font-size:23px}
+ .stage-proof-title b{font-size:12px}
+ .stage-interpretation p{font-size:16px}
+}
+
 </style>
 </head>
 <body>
