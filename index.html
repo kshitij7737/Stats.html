@@ -1113,6 +1113,123 @@ body.motion-off .studio-room-decor *,body.motion-off .hero:after,body.motion-off
  .stage-interpretation p{font-size:16px}
 }
 
+
+/* ────────────────────────────────────────────────────────────────
+   STATISTICS STUDIO: CINEMATIC EVIDENCE DESIGN SYSTEM
+   Detailed atmosphere. Strict research fidelity. Reduced motion first.
+   ──────────────────────────────────────────────────────────────── */
+:root{
+ --cine-teal:#137868;
+ --cine-teal-ink:#0f4541;
+ --cine-amber:#e9ba7c;
+ --cine-purple:#7872ba;
+ --cine-fast:cubic-bezier(.22,1,.36,1);
+}
+/* Group rooms are miniature physical dioramas, not generic flat cards */
+.stage-room{--cine-room-edge:#e0ece3;--cine-room-glow:#9bd2ba;
+ box-shadow:0 14px 27px #244d3a12,inset 0 2px 0 #ffffffe0;
+ border-color:var(--cine-room-edge)}
+.stage-room.is-unpaid{--cine-room-edge:#e3ddf3;--cine-room-glow:#b8acd9}
+.stage-room:before{background:linear-gradient(180deg,#ffffff28 0%,#e8f1e3b3 72%,#bbd2c0bb 100%),repeating-linear-gradient(90deg,#9caf9b24 0 1px,transparent 1px 21%);
+ opacity:.5;transform:perspective(520px) rotateX(57deg) scale(1.5)}
+.stage-room .studio-room-decor{filter:saturate(1.08);contain:paint}
+.stage-room .studio-window{box-shadow:inset 0 0 0 1px #ffffffb0,0 9px 24px #20513e30,0 0 24px #fff9e77a}
+.stage-room .studio-window:after{box-shadow:0 1px 1px #1d554a29}
+.stage-room .studio-hanging-light span{filter:drop-shadow(0 5px 6px #ba935969)}
+.stage-room .studio-plant{filter:drop-shadow(2px 7px 3px #336b442e)}
+.stage-chalkboard{overflow:hidden;isolation:isolate}
+.stage-chalkboard:before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(177deg,#ffffff09 0 1px,transparent 1px 12px),
+ linear-gradient(118deg,#ffffff17,transparent 40%,#090f1030 100%);
+ mix-blend-mode:screen;opacity:.83}
+.stage-chalkboard:after{content:"";position:absolute;inset:-100% -80% auto auto;width:95%;height:300%;
+ pointer-events:none;background:linear-gradient(90deg,transparent,#ffffff1b,transparent);
+ transform:skewX(-25deg) translateX(-280%);animation:cineBoardReflection 16s ease-in-out infinite}
+@keyframes cineBoardReflection{0%,48%,100%{transform:skewX(-25deg) translateX(-280%)}68%{transform:skewX(-25deg) translateX(200%)}}
+/* Character acting: desks gain depth and exact original source details on focus */
+.stage-students .stage-kid{filter:drop-shadow(0 3px 5px #2e55411a);transition:filter .3s var(--cine-fast),scale .3s var(--cine-fast)}
+.stage-students .stage-kid:hover:not([data-excluded="true"]),.stage-students .stage-kid:focus-visible{
+ z-index:5;filter:drop-shadow(0 7px 9px #245f4365);scale:1.075}
+.stage-students .stage-kid:after{content:attr(data-record) "  ·  G3 " attr(data-grade);position:absolute;z-index:10;
+ bottom:97%;left:50%;transform:translateX(-50%) translateY(5px);opacity:0;pointer-events:none;
+ white-space:nowrap;background:#153d38;color:#f7f7ec;font:850 10px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ letter-spacing:.03em;padding:6px 9px;border:1px solid #72b5a291;border-radius:8px;
+ box-shadow:0 8px 18px #17422c48;transition:opacity .25s,transform .25s}
+.stage-students .stage-kid:hover:after,.stage-students .stage-kid:focus-visible:after{
+ opacity:1;transform:translateX(-50%) translateY(-2px)}
+.stage-students .stage-kid[data-excluded="true"]:after{background:#665b54}
+.stage-students .stage-kid:nth-child(2n) svg .head-group{animation-delay:-3.1s}
+.stage-students .stage-kid:nth-child(3n) svg .blink-lids{animation-delay:-1.9s}
+.stage-students .stage-kid:nth-child(4n) svg .wave-arm{animation-delay:-1.5s}
+/* The changed direction of the mean is a legible result, not a confetti celebration */
+.stage-metric{position:relative;isolation:isolate;
+ --pointer-x:72%;--pointer-y:30%}
+.stage-metric:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(430px circle at var(--pointer-x) var(--pointer-y),#b3e9cd0e,transparent 70%),
+ repeating-radial-gradient(circle at 95% 5%,transparent 0 82px,#ffffff0a 83px 84px,transparent 85px 168px);
+ mix-blend-mode:screen;opacity:.9}
+.stage-metric>*{position:relative;z-index:1}
+.stage-metric .metric-sheen{z-index:0}
+.stage-metric-number{font-variant-numeric:lining-nums tabular-nums}
+.stage-frame[data-phase="1"] .stage-metric-number{
+ text-shadow:0 0 39px #d8af6a24;animation:cineResultTurn .68s var(--cine-fast) both}
+@keyframes cineResultTurn{0%{opacity:.48;filter:blur(4px);transform:translateY(13px) scale(.97)}
+ 60%{opacity:1;filter:blur(0);transform:translateY(-2px) scale(1.025)}100%{opacity:1;transform:none}}
+.stage-metric-unit{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.stage-direction{display:inline-flex;align-items:center;gap:7px;font:850 10px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ letter-spacing:.07em;color:#b4dac8;background:#ffffff12;border:1px solid #ffffff24;
+ border-radius:99px;padding:5px 9px}
+.stage-direction:before{content:"";width:6px;height:6px;border-radius:50%;background:#a9d2c2;flex:none}
+.stage-direction.is-reversed{color:#ffe0ba;background:#eaa75b1b;border-color:#eea66a4d}
+.stage-direction.is-reversed:before{background:#ffbb71;box-shadow:0 0 0 4px #ffbb7130}
+/* 38 individual archived zero records: 8 paid, 30 no-paid, no fabricated dots */
+.stage-flow-mid{min-width:0}
+.stage-zero-rail{display:none;margin:4px auto 0;max-width:300px;line-height:1}
+.stage-zero-chips{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:3px 4px;max-width:300px;margin:auto}
+.stage-zero-chip{display:block;height:5px;border-radius:3px;background:#2f9980;box-shadow:0 0 0 1px #ffffffad;
+ transform:translateY(-9px) scale(.45);opacity:0}
+.stage-zero-chip.no-paid{background:#8880c2}
+.stage-zero-rail small{display:block;font-size:8px;line-height:1.25;letter-spacing:.08em;color:#567a6a;margin:3px 0 0}
+.stage-zero-rail small b{color:#a17d4d}
+.stage-frame[data-phase="1"]:not(.atlas-mode) .stage-zero-rail{display:block}
+.stage-frame[data-phase="1"] .stage-zero-chip{
+ animation:cineZeroEvidence .52s var(--cine-fast) both;animation-delay:calc(var(--zero-order) * 25ms)}
+@keyframes cineZeroEvidence{0%{opacity:0;transform:translateY(-12px) rotate(-15deg) scale(.4)}
+ 65%{opacity:1;transform:translateY(1px) rotate(2deg) scale(1.12)}
+ 100%{opacity:1;transform:none}}
+.stage-frame[data-phase="1"] .stage-sample-flow{
+ border-color:#dcc89d;box-shadow:inset 0 0 0 1px #e5cf9b66,0 0 0 3px #e3b97714}
+/* Atlas magnifies the meaningful zero column without distorting its axes */
+.atlas-group{position:relative;isolation:isolate;overflow:hidden}
+.atlas-group:before{content:"";position:absolute;inset:-8% -8% auto;pointer-events:none;height:84%;
+ background:radial-gradient(ellipse at 22% 14%,#e9f7e860,transparent 60%),
+ repeating-radial-gradient(circle at 95% 95%,transparent 0 53px,#4f927116 54px 55px,transparent 56px 105px)}
+.atlas-group.atlas-unpaid:before{background:radial-gradient(ellipse at 22% 14%,#f2eafb90,transparent 60%),
+ repeating-radial-gradient(circle at 95% 95%,transparent 0 53px,#8776b51a 54px 55px,transparent 56px 105px)}
+.atlas-group svg{position:relative;z-index:1}
+.atlas-zero-focus{fill:#f6d2ac4a;stroke:#d9a06177;stroke-width:1;stroke-dasharray:3 4}
+.atlas-zero-focus-label{fill:#ac6f3c;font:800 8px Arial,sans-serif;letter-spacing:0}
+.atlas-dot.zero:not(.excluded){filter:drop-shadow(0 1px 2px #c7854775)}
+.atlas-dot.zero:not(.excluded):hover{filter:drop-shadow(0 2px 5px #d28a35a0)}
+.atlas-dot.excluded{filter:none}
+.atlas-trail{overflow:visible}
+#atlasTrailMarker{filter:drop-shadow(0 0 4px #dfb26c9c)}
+/* The theatrical light never obscures the arithmetic cards or their 95% CIs */
+.night-lab .stage-metric:after{opacity:.65}
+.night-lab .stage-direction{background:#ffffff0e;color:#c2d9d4}
+.night-lab .stage-direction.is-reversed{background:#eab77d20;color:#ffe0aa}
+.night-lab .stage-zero-rail small{color:#57786c}
+@media(min-width:1500px){.stage-zero-chips{gap:4px 5px}.stage-zero-chip{height:7px}.stage-zero-rail{max-width:340px}}
+@media(max-width:960px){.stage-direction{font-size:9px;padding:5px 7px}.stage-zero-rail{max-width:200px}.stage-zero-chips{gap:2px}.stage-zero-chip{height:5px}}
+@media(max-width:520px){.stage-direction{font-size:8px;letter-spacing:.02em}.stage-zero-rail{max-width:140px}.stage-zero-chips{gap:2px 2px}.stage-zero-chip{height:4px}.stage-zero-rail small{font-size:7px}}
+body.motion-off .stage-chalkboard:after,body.motion-off .stage-zero-chip,body.motion-off .stage-frame[data-phase="1"] .stage-metric-number{animation:none!important}
+body.motion-off .stage-zero-chip{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+ .stage-chalkboard:after,.stage-zero-chip,.stage-frame[data-phase="1"] .stage-metric-number,
+ .stage-students .stage-kid:after{animation:none!important;transition:none!important}
+ .stage-zero-chip{opacity:1;transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -1510,7 +1627,7 @@ body.motion-off .studio-room-decor *,body.motion-off .hero:after,body.motion-off
       <div class="atlas-foot"><span>Source: UCI/Kaggle Student Performance · Portugal · Cortez & Silva (2008)</span><button id="atlasExport">↓ Export evidence snapshot</button></div>
      </div>
      <div class="stage-sample-flow" id="stageSampleFlow">
-      <div><b id="stageInitialN">395</b><span>ALL RECORDS</span></div><div class="stage-flow-mid"><span id="stageRemoved">SELECT THE SAMPLE RULE</span><i></i></div>
+      <div><b id="stageInitialN">395</b><span>ALL RECORDS</span></div><div class="stage-flow-mid"><span id="stageRemoved">SELECT THE SAMPLE RULE</span><i></i><div id="stageZeroRail" class="stage-zero-rail" aria-label="Visual archive of 8 paid and 30 no-paid recorded zeros"><div id="stageZeroChips" class="stage-zero-chips"></div><small>8 paid <b>·</b> 30 no-paid recorded zeros</small></div></div>
       <div><b id="stageCurrentN">395</b><span>INCLUDED NOW</span></div>
      </div>
      <div class="stage-record-note" id="stageRecordNote" role="status" aria-live="polite" hidden><span id="stageRecordText"></span><button id="stageRecordClose" aria-label="Close record inspection">×</button></div>
@@ -1519,7 +1636,7 @@ body.motion-off .studio-room-decor *,body.motion-off .hero:after,body.motion-off
      <div class="stage-metric">
       <div class="stage-metric-label">MEAN G3 DIFFERENCE <small>PAID − NO PAID</small></div>
       <div class="stage-metric-number" id="stageGap">+0.94</div><div class="metric-sheen" aria-hidden="true"></div>
-      <div class="stage-metric-unit">marks out of 20</div>
+      <div class="stage-metric-unit">marks out of 20 <span id="stageDirection" class="stage-direction">PAID GROUP HAS THE HIGHER MEAN</span></div>
       <div class="stage-meter" aria-label="Mean grade gap on minus two to plus two scale">
        <div class="stage-meter-center"></div><div class="stage-meter-marker" id="stageMeterMarker" style="left:73.4%"></div>
       </div>
@@ -1946,13 +2063,14 @@ function drawAtlas(){
   allRecords[g].forEach(record=>perGrade[record.grade].push(record));
   const hline=[5,10,15,20].map(grade=>'<path d="M'+(16+grade*19.3)+' 12V201" stroke="#e3eae3" stroke-dasharray="3 4"/>').join('');
   const axis=[0,5,10,15,20].map(grade=>'<text x="'+(16+grade*19.3)+'" y="217" text-anchor="middle" class="atlas-axis-label">'+grade+'</text>').join('');
+  const zeroHighlight='<rect class="atlas-zero-focus" x="7" y="8" width="18" height="194" rx="9"/><text x="16" y="18" text-anchor="middle" class="atlas-zero-focus-label">0</text>';
   const dots=perGrade.map((records,grade)=>records.map((record,j)=>{
     const x=(16+grade*19.3).toFixed(2),y=(199-j*5.75).toFixed(2);
     const original='S'+String(atlasSourceIds[g][record.index]).padStart(3,'0');
     return '<circle data-i="'+record.index+'" cx="'+x+'" cy="'+y+'" r="4.75" tabindex="0" role="button" aria-label="'+original+' recorded final grade '+grade+' out of 20" class="atlas-dot '+(grade===0?'zero':(g?'unpaid':'paid'))+'"><title>'+original+' · G3 '+grade+'/20 · '+groupNames[g]+'</title></circle>';
   }).join('')).join('');
   const svg=el('atlas'+name+'Chart');
-  svg.innerHTML='<rect x="1" y="1" width="428" height="203" rx="9" fill="#ffffff54"/>'+hline+dots+'<path d="M10 205H422" stroke="#b4cabb"/>'+axis+'';
+  svg.innerHTML='<rect x="1" y="1" width="428" height="203" rx="9" fill="#ffffff54"/>'+zeroHighlight+hline+dots+'<path d="M10 205H422" stroke="#b4cabb"/>'+axis+'';
   svg.querySelectorAll('.atlas-dot').forEach(dot=>{
     const index=Number(dot.dataset.i);
     dot.addEventListener('click',()=>atlasSelect(g,index));
@@ -2005,6 +2123,8 @@ function atlasSetRemoved(value){
  put('stagePaidDenom',counts[0]);put('stageUnpaidDenom',counts[1]);
  put('stagePaidMean',means[0].toFixed(2));put('stageUnpaidMean',means[1].toFixed(2));
  put('stageGap',fmt(gap));el('stageGap').classList.toggle('is-negative',gap<0);
+ put('stageDirection',n>0&&n<38?'ILLUSTRATIVE STEP · SAMPLE ORDER CHOSEN FOR DEMO':gap<0?'NO-PAID GROUP HAS THE HIGHER MEAN':'PAID GROUP HAS THE HIGHER MEAN');
+ el('stageDirection').classList.toggle('is-reversed',gap<0&&n===38);
  el('stageMeterMarker').style.left=Math.max(0,Math.min(100,(gap+2)/4*100))+'%';
  put('stageHeadline',n===0?'395 original records — the baseline':n===38?'357 positive-grade records — the other endpoint':'The data microscope — '+n+' original zeros excluded');
  put('stageSubtitle',n===0?'All 395 observations are included':n===38?'38 original zero final grades excluded · 8 paid / 30 no paid':'Staged descriptive demonstration; proportional removal order is illustrative');
@@ -2067,6 +2187,18 @@ el('atlasRecordClose').addEventListener('click',()=>{atlasMeta.selected=null;el(
 el('atlasExport').addEventListener('click',exportAtlasSnapshot);
 
 function buildStage(){
+ const chips=el('stageZeroChips');
+ if(chips.children.length===0){
+   for(const [group,count] of [[0,8],[1,30]]){
+     for(let i=0;i<count;i++){
+       const chip=document.createElement('i');
+       chip.className='stage-zero-chip '+(group?'no-paid':'paid');
+       chip.setAttribute('aria-hidden','true');
+       chip.style.setProperty('--zero-order',String(group?i+8:i));
+       chips.appendChild(chip);
+     }
+   }
+ }
  ['paid','unpaid'].forEach((key,g)=>{
   const host=el('stage'+(g?'Unpaid':'Paid')+'Students');
   spotlightRecords[g].forEach((record,i)=>{
@@ -2075,6 +2207,8 @@ function buildStage(){
    fig.innerHTML=studentSvg(i+g*5,g);
    fig.style.animationDelay=(i*.09)+'s';
    fig.title=groupNames[g]+' · original G3 '+record.grade+'/20';
+   fig.dataset.grade=String(record.grade)+'/20';
+   fig.dataset.record='S'+String(atlasSourceIds[g][record.index]).padStart(3,'0');
    fig.setAttribute('aria-label','Inspect actual '+groupNames[g]+' student G3 '+record.grade+'/20');
    fig.addEventListener('click',()=>{stageInspected={g,record};updateStageRecord()});
    host.appendChild(fig);
@@ -2096,6 +2230,8 @@ function refreshStage(st){
  put('stageRemoved',phase===0?'WATCH THE SAMPLE RULE':phase===1?'− 38 RECORDED ZEROS':'EXPLORE ORIGINAL RECORDS');
  put('stageGap',fmt(diff));
  el('stageGap').classList.toggle('is-negative',diff<0);
+ put('stageDirection',phase===2?'ILLUSTRATIVE SUBSET · NO CAUSAL CLAIM':diff<0?'NO-PAID GROUP HAS THE HIGHER MEAN':'PAID GROUP HAS THE HIGHER MEAN');
+ el('stageDirection').classList.toggle('is-reversed',diff<0&&phase===1);
  el('stageMeterMarker').style.left=Math.max(0,Math.min(100,(diff+2)/4*100))+'%';
  put('stageOtherGap',phase===0?'?':'−0.19');
  put('stagePaidSum',p.total.toLocaleString('en-US'));put('stageUnpaidSum',u.total.toLocaleString('en-US'));
