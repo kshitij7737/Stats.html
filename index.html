@@ -786,6 +786,20 @@ body.motion-off .atlas-dot,body.motion-off .stage-frame.atlas-mode .stage-atlas{
 .atlas-group svg{max-height:205px}
 .atlas-unpaid .atlas-x-caption{color:#8278ac}
 @media(min-width:1251px) and (max-height:900px){.atlas-group svg{max-height:160px}}
+
+/* Film-style, completely optional guided sequence */
+.director-btn{border:1px solid #d0b88e;background:#fff6e8;color:#895e24;border-radius:999px;padding:9px 13px;font-size:11px;font-weight:900;white-space:nowrap}
+.director-btn[aria-pressed="true"]{background:#9b682b;color:#fff;border-color:#9b682b}
+.stage-banner{position:relative;overflow:hidden}
+.director-progress[hidden]{display:none!important}
+.director-progress{position:absolute;height:4px;bottom:0;left:0;right:0;background:#c8dacf}
+.director-progress i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#288b7a,#e5ac6b);transform:scaleX(0);transform-origin:left;animation:directorTimeline var(--director-duration,19000ms) linear forwards}
+@keyframes directorTimeline{to{transform:scaleX(1)}}
+body.director-active .stage-banner{border-color:#c4d4ac}
+@media(max-width:1500px){.stage-actions{gap:7px}.stage-brand small{max-width:140px}}
+@media(max-width:950px){.director-btn{font-size:10px;padding:8px 9px}}
+@media(max-width:650px){.director-btn{display:none!important}}
+@media(prefers-reduced-motion:reduce){.director-progress i{animation:none!important;transform:scaleX(1)}}
 </style>
 </head>
 <body>
@@ -1103,11 +1117,11 @@ body.motion-off .atlas-dot,body.motion-off .stage-frame.atlas-mode .stage-atlas{
   <div class="stage-top">
    <div class="stage-brand"><span class="stage-brand-mark">G1</span><span><strong>THE STATISTICS LAB</strong><small>Extra paid maths classes • Live evidence</small></span></div>
    <div class="stage-title-wrap"><span class="stage-micro">INTERACTIVE STUDENT PERFORMANCE RESEARCH</span><h2>One dataset. <em>Two conclusions.</em></h2></div>
-   <div class="stage-actions"><button id="atlasToggle" class="atlas-toggle" aria-pressed="false" title="Switch classroom to a live dot plot of all 395 real records">◉ Data Atlas</button><button id="stageMotion" class="stage-motion" aria-pressed="false">⏸ Pause motion</button><span class="stage-pager" id="stagePager">01 / 03</span><button id="stageClose" class="stage-close" aria-label="Exit presentation stage">✕ <span>Exit stage</span></button></div>
+   <div class="stage-actions"><button id="directorBtn" class="director-btn" aria-pressed="false" title="Play or stop a guided 20-second statistics story">▶ Guided premiere</button><button id="atlasToggle" class="atlas-toggle" aria-pressed="false" title="Switch classroom to a live dot plot of all 395 real records">◉ Data Atlas</button><button id="stageMotion" class="stage-motion" aria-pressed="false">⏸ Pause motion</button><span class="stage-pager" id="stagePager">01 / 03</span><button id="stageClose" class="stage-close" aria-label="Exit presentation stage">✕ <span>Exit stage</span></button></div>
   </div>
   <div class="stage-banner">
     <span class="stage-signal" aria-hidden="true"></span><div><b id="stageHeadline">Start with every recorded grade</b><p id="stageSubtitle">395 original student records · 181 with paid classes · 214 without</p></div>
-    <span class="stage-source">SOURCE: CORTEZ & SILVA (2008)</span>
+    <span class="stage-source">SOURCE: CORTEZ & SILVA (2008)</span><div class="director-progress" id="directorProgress" hidden><i></i></div>
   </div>
   <div class="stage-grid">
     <section class="stage-classroom" aria-label="Animated comparison of the two student groups">
@@ -1704,9 +1718,9 @@ function exportAtlasSnapshot(){
  const url=URL.createObjectURL(blob),link=document.createElement('a');
  link.href=url;link.download='Statistics_Lab_Evidence_'+n+'-of-38.svg';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-el('atlasToggle').addEventListener('click',()=>toggleAtlas());
-el('atlasPlay').addEventListener('click',atlasPlay);
-el('atlasScrub').addEventListener('input',e=>{atlasStop();atlasSetRemoved(+e.target.value)});
+el('atlasToggle').addEventListener('click',()=>{if(director.active)stopDirector();toggleAtlas()});
+el('atlasPlay').addEventListener('click',()=>{if(director.active)stopDirector();atlasPlay()});
+el('atlasScrub').addEventListener('input',e=>{if(director.active)stopDirector();atlasStop();atlasSetRemoved(+e.target.value)});
 el('atlasRecordClose').addEventListener('click',()=>{atlasMeta.selected=null;el('atlasRecord').hidden=true});
 el('atlasExport').addEventListener('click',exportAtlasSnapshot);
 
@@ -1765,7 +1779,42 @@ function refreshStage(st){
    });
  });
 }
+
+/* Directorial control: a user-started, cancellable research film with truthful endpoints. */
+const director={active:false,timeouts:[]};
+function stopDirector(){
+ director.timeouts.forEach(t=>clearTimeout(t));director.timeouts=[];
+ if(atlasMeta.raf)atlasStop();
+ director.active=false;
+ document.body.classList.remove('director-active');
+ el('directorProgress').hidden=true;
+ el('directorBtn').setAttribute('aria-pressed','false');
+ put('directorBtn','▶ Guided premiere');
+}
+function startDirector(){
+ if(director.active){stopDirector();return;}
+ if(el('stageFrame').hidden)return;
+ stopDirector();
+ if(atlasMeta.enabled)toggleAtlas(false);
+ reset();
+ director.active=true;
+ document.body.classList.add('director-active');
+ el('directorProgress').hidden=false;
+ el('directorBtn').setAttribute('aria-pressed','true');
+ put('directorBtn','Ⅱ Stop premiere');
+ const reduced=document.body.classList.contains('motion-off')||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const moments=reduced?[1600,2900,4000,6000]:[4000,6700,14300,18900];
+ document.body.style.setProperty('--director-duration',moments[3]+'ms');
+ const later=(ms,fn)=>director.timeouts.push(setTimeout(()=>{if(director.active&&!el('stageFrame').hidden)fn()},ms));
+ later(moments[0],()=>{toggleAtlas(true);atlasSetRemoved(0)});
+ later(moments[1],()=>{if(reduced)atlasSetRemoved(38);else atlasPlay()});
+ later(moments[2],()=>{atlasStop();toggleAtlas(false);enterStep(1)});
+ later(moments[3],()=>{stopDirector();put('directorBtn','↺ Replay premiere')});
+}
+el('directorBtn').addEventListener('click',startDirector);
+
 function closeStage(){
+ stopDirector();
  atlasStop();
  atlasMeta.selected=null;
  el('stageFrame').hidden=true;
@@ -1794,11 +1843,11 @@ el('stageMotion').addEventListener('click',()=>{
  el('motionBtn').setAttribute('aria-pressed',String(off));
  put('motionBtn',off?'Resume motion':'Pause motion');
 });
-el('stageNext').addEventListener('click',()=>enterStep(state.step+1));
-el('stageBack').addEventListener('click',()=>enterStep(state.step-1));
-el('stageReset').addEventListener('click',reset);
-el('stagePaidSlider').addEventListener('input',e=>{state.limits[0]=+e.target.value;redraw()});
-el('stageUnpaidSlider').addEventListener('input',e=>{state.limits[1]=+e.target.value;redraw()});
+el('stageNext').addEventListener('click',()=>{if(director.active)stopDirector();enterStep(state.step+1)});
+el('stageBack').addEventListener('click',()=>{if(director.active)stopDirector();enterStep(state.step-1)});
+el('stageReset').addEventListener('click',()=>{if(director.active)stopDirector();reset()});
+el('stagePaidSlider').addEventListener('input',e=>{if(director.active)stopDirector();state.limits[0]=+e.target.value;redraw()});
+el('stageUnpaidSlider').addEventListener('input',e=>{if(director.active)stopDirector();state.limits[1]=+e.target.value;redraw()});
 
 buildScenes();buildGallery();buildHistograms();buildZeroTickets();buildStage();drawAtlas();redraw();
 </script>
