@@ -560,6 +560,27 @@ body.presentation .scene-tip{margin-top:6px}
 body.presentation .research-studio{display:none}
 @media(max-width:690px){.research-summary{gap:8px;padding:13px}.research-stamp{display:none}.research-body{padding:12px}.research-tabs{flex-direction:column}.research-stat-row,.support-lenses{grid-template-columns:1fr}.support-arrow{transform:rotate(90deg)}.support-view{min-height:0}}
 @media(prefers-reduced-motion:reduce){.research-pane{animation:none!important}}
+
+/* Side-by-side chi-square evidence cards */
+.research-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.rates-duo{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}
+.rate-study{background:linear-gradient(165deg,#fff,#f8fbf8);border:1px solid #e0eae3;border-radius:15px;padding:16px;min-width:0}
+.rate-label{color:#357d6c;letter-spacing:.075em;font-size:10px;font-weight:850}
+.rate-study h4{font-size:17px;letter-spacing:-.028em;margin:6px 0 4px}
+.rate-study p{font-size:12px;color:#6e8178}
+.rate-row{display:grid;grid-template-columns:98px 1fr 48px;gap:8px;align-items:center;margin:14px 0;font-size:12px;color:#395b50}
+.rate-row>span{font-weight:800;line-height:1.25}
+.rate-row small{display:block;color:#809189;font-size:10px}
+.rate-row strong{text-align:right;font-variant-numeric:tabular-nums;font-size:12px}
+.rate-track{height:14px;border-radius:50px;overflow:hidden;background:repeating-linear-gradient(90deg,#edf2ef 0,#edf2ef calc(25% - 1px),#d4e3d8 calc(25% - 1px),#d4e3d8 25%)}
+.rate-track i{height:100%;display:block;border-radius:50px}
+.paid-rate{background:linear-gradient(90deg,#62b69d,#1e8575)}
+.unpaid-rate{background:linear-gradient(90deg,#aaa5d8,#7067b0)}
+.rate-result{background:#eef5f0;color:#285e4b;padding:8px 10px;border-radius:8px;font-size:12px;font-variant-numeric:tabular-nums}
+.rate-takeaway{line-height:1.5;margin:9px 0 0!important}
+@media(max-width:880px){.research-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.rates-duo{grid-template-columns:1fr}}
+@media(max-width:690px){.research-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.research-tabs button{font-size:11px}}
+@media(max-width:400px){.rate-row{grid-template-columns:78px minmax(0,1fr) 43px;gap:4px}}
 </style>
 </head>
 <body>
@@ -757,6 +778,7 @@ body.presentation .research-studio{display:none}
       <button id="researchCIBtn" aria-pressed="true">01 · Confidence intervals</button>
       <button id="researchGradesBtn" aria-pressed="false">02 · Student grade patterns</button>
       <button id="researchSupportBtn" aria-pressed="false">03 · School support</button>
+      <button id="researchRatesBtn" aria-pressed="false">04 · Pass &amp; zero rates</button>
      </div>
      <div id="researchCI" class="research-pane">
       <span class="research-kicker">WELCH'S T-TEST · TABLE 4</span><h3>Does the interval cross zero?</h3>
@@ -796,6 +818,30 @@ body.presentation .research-studio{display:none}
       </div>
       <div class="research-note"><b>And for paid tuition:</b> the paper's adjusted coefficient is −0.165 marks (p = 0.307; 95% CI −0.48 to +0.15). The full regression model has R² = 0.810.</div>
       <p class="research-insight"><b>Explain:</b> Students may receive school support because they were struggling already. Neither number shows that school support caused the lower marks.</p>
+     </div>
+
+     <div id="researchRates" class="research-pane" hidden>
+      <span class="research-kicker">CHI-SQUARE TEST OF INDEPENDENCE · SECTION 4.4</span><h3>Two percentages. Two different lessons.</h3>
+      <p>The paper compared whether a student passed, and whether their final grade was recorded as zero. These are different outcomes, tested separately.</p>
+      <div class="rates-duo">
+       <div class="rate-study">
+        <div class="rate-label">TEST A · PASSED G3 ≥ 10</div><h4>Pass rates look similar</h4>
+        <p>Among 357 positive-grade records.</p>
+        <div class="rate-row"><span>Paid <small>130 / 173</small></span><div class="rate-track"><i class="paid-rate" style="width:75.1445%"></i></div><strong>75.1%</strong></div>
+        <div class="rate-row"><span>No paid <small>135 / 184</small></span><div class="rate-track"><i class="unpaid-rate" style="width:73.3696%"></i></div><strong>73.4%</strong></div>
+        <div class="rate-result">χ²(1) ≈ 0.15 · <b>p ≈ 0.70</b></div>
+        <p class="rate-takeaway">Little evidence of a difference in pass rates in this subset.</p>
+       </div>
+       <div class="rate-study">
+        <div class="rate-label">TEST B · RECORDED G3 = 0</div><h4>Zero rates differ substantially</h4>
+        <p>Among all 395 original records.</p>
+        <div class="rate-row"><span>Paid <small>8 / 181</small></span><div class="rate-track"><i class="paid-rate" style="width:4.4199%"></i></div><strong>4.4%</strong></div>
+        <div class="rate-row"><span>No paid <small>30 / 214</small></span><div class="rate-track"><i class="unpaid-rate" style="width:14.0187%"></i></div><strong>14.0%</strong></div>
+        <div class="rate-result">χ²(1) ≈ 10.39 · <b>p ≈ 0.001</b></div>
+        <p class="rate-takeaway">The groups differ in their rate of recorded zero grades; the reason for those zeros remains unknown.</p>
+       </div>
+      </div>
+      <p class="research-insight"><b>Explain:</b> “We get different statistical evidence for different outcomes. The pass-rate comparison is weak, but the recorded-zero-rate difference is more pronounced. Neither test proves a causal effect of tuition.”</p>
      </div>
      <div class="research-footer"><span>Source: Group 1 paper, Tables 4–6 · original Student Performance data</span><a href="https://github.com/kshitij7737/learning-comparison-paid-classes" target="_blank" rel="noopener noreferrer">Research data and paper ↗</a></div>
     </div>
@@ -1174,7 +1220,7 @@ function paintGrades(){
  el('scatterTakeaway').innerHTML='<b>Explain:</b> Higher '+key.toUpperCase()+' grades tended to be associated with higher final G3 (r ≈ '+fit.r.toFixed(2)+'). This is correlation, not a causal effect.';
 }
 function selectResearchPane(pane){
- ['CI','Grades','Support'].forEach(name=>{
+ ['CI','Grades','Support','Rates'].forEach(name=>{
   el('research'+name).hidden=name!==pane;
   el('research'+name+'Btn').setAttribute('aria-pressed',String(name===pane));
  });
@@ -1183,6 +1229,7 @@ function selectResearchPane(pane){
 el('researchCIBtn').addEventListener('click',()=>selectResearchPane('CI'));
 el('researchGradesBtn').addEventListener('click',()=>selectResearchPane('Grades'));
 el('researchSupportBtn').addEventListener('click',()=>selectResearchPane('Support'));
+el('researchRatesBtn').addEventListener('click',()=>selectResearchPane('Rates'));
 el('scatterG1').addEventListener('click',()=>{scatterPeriod='g1';paintGrades()});
 el('scatterG2').addEventListener('click',()=>{scatterPeriod='g2';paintGrades()});
 
