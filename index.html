@@ -434,6 +434,55 @@ body.presentation .distribution-card{display:none}
 }
 @media(prefers-reduced-motion:reduce){.dist-bin,.equation .changed{animation:none!important;transition:none!important}}
 
+
+/* Editorial audience moment — optional, collapsed by default */
+.audience-question{background:#fffdf6;border:1px solid #e3dec8;border-radius:15px;margin:0 0 15px;box-shadow:0 3px 10px #573d1806}
+.audience-question>summary{display:flex;gap:10px;align-items:center;list-style:none;cursor:pointer;padding:10px 15px;color:#3d554a;font-weight:850;font-size:12px}
+.audience-question>summary::-webkit-details-marker{display:none}
+.audience-question>summary>span:first-child{display:grid;place-items:center;border:1px solid #e2dabd;width:23px;height:23px;border-radius:8px;color:#ad8152}
+.audience-question>summary small{font-size:11px;margin-left:auto;color:#887e69;font-weight:550}
+.audience-question>summary .chevron{margin-left:5px}
+.audience-inner{padding:0 15px 14px}
+.audience-inner>p:first-child{font-size:13px;font-weight:700;margin:0 0 9px}
+.audience-options{display:flex;gap:8px;flex-wrap:wrap}
+.audience-choice{border:1px solid #d9d6c8;background:white;border-radius:11px;padding:9px 12px;font-size:12px;font-weight:750}
+.audience-choice[aria-pressed="true"]{background:#e2efe4;border-color:#579a7e;color:#1c6051;box-shadow:inset 0 0 0 1px #579a7e}
+.audience-choice:hover{border-color:#448d74}
+.audience-question.answered .prediction-answer{background:#e9f5e9;color:#306148;padding:8px 10px;border-radius:10px}
+.prediction-answer{font-size:11px;color:#807a65;margin:9px 0 0}
+.spotlight-card{background:linear-gradient(105deg,#e9f7ee,#f2f9f6);border-color:#bedad0;box-shadow:0 10px 24px #35584414}
+.spotlight-icon{width:69px;height:77px;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#e2efe8,#d5e7df);display:grid;place-items:center}
+.spotlight-icon svg{width:75px;height:84px;display:block;transform:scale(1.15);transform-origin:center 50%}
+.spotlight-body{flex:1;min-width:0}
+.spotlight-grade-track{height:5px;border-radius:20px;background:#d1e3d9;overflow:hidden;margin-top:8px}
+.spotlight-grade-track i{display:block;width:0%;height:100%;border-radius:20px;background:linear-gradient(90deg,#167d75,#f0ad7e);transition:width .55s cubic-bezier(.22,1,.36,1)}
+.spotlight-close{align-self:flex-start}
+body.presentation .hero{margin-bottom:10px}
+body.presentation .hero .kicker{margin-bottom:3px}
+body.presentation .hero h1{font-size:clamp(29px,3.4vw,43px);margin-bottom:6px}
+body.presentation .hero p{font-size:13px}
+body.presentation .hero-facts{max-width:440px}
+body.presentation .control-panel{padding:12px 16px;margin-bottom:12px}
+body.presentation .control-head{margin-bottom:7px}
+body.presentation .control-foot{margin-top:4px}
+body.presentation .demo-narrative{padding:8px 12px;margin-bottom:9px}
+body.presentation .audience-question:not([open]){display:none}
+body.presentation .class-grid{min-height:154px}
+body.presentation .student-stage{max-width:94px}
+body.presentation .math-proof{padding:9px 11px;margin-top:8px}
+body.presentation .math-proof-heading{margin-bottom:8px}
+body.presentation .math-proof h3{font-size:15px}
+body.presentation .formula-card{padding:7px}
+body.presentation .formula-number{font-size:17px}
+body.presentation .equation strong{font-size:23px}
+body.presentation .scene-note{margin-top:6px}
+body.presentation .scene-tip{margin-top:6px}
+@media(max-width:660px){
+ .audience-question>summary small{display:none}
+ .spotlight-icon{width:54px;height:65px}
+ .spotlight-icon svg{width:64px;height:69px}
+ .audience-options{display:grid;grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -459,6 +508,17 @@ body.presentation .distribution-card{display:none}
     <div><h3 id="storyTitle">First, look at the complete dataset</h3><p id="storyDescription">There are 395 real student records. Compare the two groups before changing anything.</p></div>
     <span class="story-next" id="storyNext">Step 1 of 3</span>
   </div>
+  <details class="audience-question" id="audienceQuestion">
+    <summary><span>✦</span> Audience prediction <small>Optional 10-second interaction before revealing the result</small><span class="chevron">›</span></summary>
+    <div class="audience-inner">
+      <p>When the 38 recorded zero grades are excluded, which group do you think has the higher average?</p>
+      <div class="audience-options">
+        <button class="audience-choice" id="predictPaid" aria-pressed="false">Paid tuition still ahead</button>
+        <button class="audience-choice" id="predictUnpaid" aria-pressed="false">No-paid tuition moves ahead</button>
+      </div>
+      <p class="prediction-answer" id="predictionAnswer" aria-live="polite">Pick a prediction, then use the main “Remove the 38 zeros” button to reveal the result.</p>
+    </div>
+  </details>
   <section class="control-panel" aria-label="Interactive demonstration controls">
     <div class="control-head">
       <div class="control-title">Your live classroom demonstration</div>
@@ -523,7 +583,7 @@ body.presentation .distribution-card{display:none}
         </article>
       </div>
       <div class="spotlight-card" id="spotlight" aria-live="polite">
-        <div class="spotlight-icon">✎</div><div class="spotlight-text" id="spotlightText"></div><button class="spotlight-close" id="spotlightClose" aria-label="Close student spotlight">×</button>
+        <div class="spotlight-icon" id="spotlightIcon" aria-hidden="true">✎</div><div class="spotlight-body"><div class="spotlight-text" id="spotlightText"></div><div class="spotlight-grade-track"><i id="spotlightGradeFill"></i></div></div><button class="spotlight-close" id="spotlightClose" aria-label="Close student spotlight">×</button>
       </div>
       <div class="filter-story" id="filterStory" aria-label="Animated sample exclusion explanation">
         <div class="filter-inner">
@@ -636,7 +696,7 @@ const groupNames = ['Paid tuition','No paid tuition'];
 const avatarSkins = ['#e1aa7f','#b97b5e','#edc5a1','#8e5a43','#d49c77','#f0c49e'];
 const avatarHairs = ['#392c2c','#292e40','#654734','#2b3832','#70483b','#2d2927'];
 const avatarShirts = [['#328b83','#47786c','#379e8d','#568e7c','#256c68','#83a69a'],['#7b77bd','#6764a5','#9794cb','#57538e','#8681be','#6562a5']];
-const state = {step:0,positive:false,lab:false,cutoff:10,limits:[181,214],showNotes:false};
+const state = {step:0,positive:false,lab:false,cutoff:10,limits:[181,214],showNotes:false,prediction:null};
 const allRecords = rawGrades.map((grades,group) => grades.map((grade,index) => ({grade,index,group})));
 function shuffled(records,seed){
  const a=records.slice(); let s=seed>>>0;
@@ -696,6 +756,8 @@ function updateSpotlight(){
   const included=selected.some(r=>r.index===index);
   const group=groupNames[g];
   const status=included?'Included in this comparison':'Excluded by the current sample rule';
+ el('spotlightIcon').innerHTML=studentSvg(index+g*5,g);
+ el('spotlightGradeFill').style.width=(grade/20*100)+'%';
   el('spotlightText').innerHTML='<strong>'+group+' · recorded final grade '+grade+'/20</strong><span>'+status+'. '+(grade===0?'The cause of this recorded zero is unknown.':grade>=state.cutoff?'Pass at the currently chosen cutoff.':'Below the currently chosen pass cutoff.')+'</span>';
   el('spotlight').classList.add('visible');
 }
@@ -829,6 +891,15 @@ function redraw(){
    el('bigGap').classList.add('flip');
  }
  put('storyNumber',state.step===0?'01':state.step===1?'02':'03');
+ el('audienceQuestion').classList.toggle('answered',state.step>0);
+ el('predictPaid').setAttribute('aria-pressed',String(state.prediction==='paid'));
+ el('predictUnpaid').setAttribute('aria-pressed',String(state.prediction==='unpaid'));
+ if(state.step===0){
+   put('predictionAnswer',state.prediction===null?'Pick a prediction, then use the main “Remove the 38 zeros” button to reveal the result.':'Prediction recorded — press “Remove the 38 zeros” to see what the data shows.');
+ }else{
+   put('predictionAnswer',state.prediction===null?'The no-paid group has the higher positive-grade mean. That is an observed association, not a causal effect.':state.prediction==='unpaid'?'Your prediction matches the positive-grade comparison: no-paid students average 0.19 marks more.':'The data challenges that prediction: after excluding zeros, the no-paid group averages 0.19 marks more.');
+ }
+
  put('storyTitle',state.step===0?'The starting point: all recorded grades':state.step===1?'The reveal: the average gap reverses':'Explore how sample selection changes summaries');
  put('storyDescription',state.step===0?'181 students with paid tuition and 214 without. At first, the tuition group appears to perform better.':state.step===1?'We excluded 8 zero grades from the paid group and 30 from the no-paid group. No original grade was changed.':'Drag the sliders to select different numbers of actual records. This is an exploratory teaching illustration, not the published comparison.');
  put('storyNext','Step '+(state.step+1)+' of 3');
@@ -881,7 +952,7 @@ function enterStep(n){
  resetLimits();
  redraw();
 }
-function reset(){state.cutoff=10;enterStep(0)}
+function reset(){state.cutoff=10;state.prediction=null;el('audienceQuestion').open=false;enterStep(0)}
 el('allBtn').addEventListener('click',()=>enterStep(0));
 el('positiveBtn').addEventListener('click',()=>enterStep(1));
 el('nextBtn').addEventListener('click',()=>enterStep(state.step+1));
@@ -891,6 +962,8 @@ el('unpaidRange').addEventListener('input',e=>{state.limits[1]=Number(e.target.v
 el('passSlider').addEventListener('input',e=>{state.cutoff=Number(e.target.value);redraw()});
 el('guideBtn').addEventListener('click',()=>{state.showNotes=!state.showNotes;updateSpeaker()});
 el('spotlightClose').addEventListener('click',()=>{spotlightOpen=null;updateSpotlight()});
+el('predictPaid').addEventListener('click',()=>{state.prediction='paid';redraw()});
+el('predictUnpaid').addEventListener('click',()=>{state.prediction='unpaid';redraw()});
 el('motionBtn').addEventListener('click',()=>{
  const off=document.body.classList.toggle('motion-off');
  el('motionBtn').setAttribute('aria-pressed',String(off));
