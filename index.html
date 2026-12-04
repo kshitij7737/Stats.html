@@ -512,6 +512,54 @@ body.presentation .scene-tip{margin-top:6px}
 /* Accessible emphasis never relies on colour alone */
 .app[data-step="1"] .math-proof-heading h3:after{content:" · updated";font-size:11px;color:#276f5d;font-family:inherit;font-weight:700}
 @media(prefers-reduced-motion:reduce){.app[data-step="1"] .math-proof-heading h3:after{content:" · updated"}}
+
+/* Lab intentionally closed by default: main reveal remains uncluttered */
+.research-studio{margin-top:16px;padding:0;overflow:hidden}
+.research-summary{display:flex;align-items:center;gap:13px;list-style:none;cursor:pointer;padding:16px 20px}
+.research-summary::-webkit-details-marker{display:none}
+.research-mark{width:44px;height:44px;background:linear-gradient(145deg,#dbefe4,#e9e8f6);color:#256d60;display:grid;place-items:center;border-radius:13px;font:normal 27px Georgia,serif}
+.research-heading{flex:1;min-width:0}.research-heading strong{display:block;font-size:17px;letter-spacing:-.03em}.research-heading small{font-size:12px;color:#70817b}
+.research-stamp{border-radius:40px;background:#e9f5eb;color:#286d57;font-size:10px;font-weight:850;letter-spacing:.08em;padding:6px 10px;white-space:nowrap}
+.research-body{border-top:1px solid #e5ece6;padding:18px 21px}
+.research-rule{background:#edf7ee;border-radius:11px;padding:11px 13px;color:#4d7163;font-size:12px;margin-bottom:14px}
+.research-tabs{display:flex;gap:5px;padding:5px;background:#f1f5f1;border-radius:13px;margin:0 0 18px}
+.research-tabs button{flex:1;border:0;background:transparent;color:#58736a;padding:11px 9px;border-radius:9px;font-weight:800;font-size:12px}
+.research-tabs button[aria-pressed="true"]{background:white;box-shadow:0 2px 10px #1a493021;color:#175c50}
+.research-pane[hidden]{display:none!important}.research-pane{animation:appear .3s ease both}
+.research-kicker{font-size:10px;font-weight:850;letter-spacing:.1em;color:#39816d}
+.research-pane h3{font:normal clamp(22px,2.8vw,33px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:5px 0 8px}
+.research-pane>p:not(.research-insight){font-size:13px;color:#61766e;max-width:800px}
+.ci-illustration{margin:12px auto;background:#f9fcf9;border:1px solid #e1eae3;border-radius:14px;padding:12px;max-width:900px}
+.ci-illustration svg{width:100%;height:auto;display:block}
+.research-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.research-stat-row>div{border:1px solid #e2eae4;background:white;border-radius:12px;padding:11px}
+.research-stat-row strong{display:block;font-size:19px;letter-spacing:-.035em}.research-stat-row span{font-size:11px;color:#72847b}
+.research-insight{background:#edf7ef;border-left:3px solid #60a086;color:#365e51;padding:11px 13px;margin:15px 0 0;border-radius:0 9px 9px 0;font-size:12px;line-height:1.55}
+.scatter-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:15px 0}
+.scatter-toggle{display:flex;gap:5px;padding:4px;border-radius:11px;background:#edf2ee}
+.scatter-toggle button{border:0;background:transparent;color:#506d64;border-radius:8px;padding:9px 11px;font-size:12px;font-weight:800}
+.scatter-toggle button[aria-pressed="true"]{background:#fff;box-shadow:0 2px 7px #134b3319;color:#1b695b}
+#scatterStat{font-size:17px;color:#157e70;font-variant-numeric:tabular-nums}
+.research-scatter{background:#fbfefa;border:1px solid #e0e9e0;border-radius:13px;padding:9px;min-height:160px;overflow:hidden}
+.research-scatter svg{display:block;width:100%;max-height:410px}
+.research-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:11px;color:#6c8077;margin-top:9px}
+.research-legend span{display:inline-flex;align-items:center;gap:4px}
+.support-lenses{display:grid;grid-template-columns:1fr 35px 1fr;gap:13px;align-items:center;margin:16px 0}
+.support-view{background:linear-gradient(180deg,#fff,#f9fbf9);border:1px solid #e2eae4;border-radius:15px;padding:16px;min-height:188px}
+.support-view>strong{display:block;color:#b5764d;font-size:40px;letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin:8px 0}
+.support-view:last-child>strong{color:#2b8475}
+.support-view strong small{color:#697c72;font-weight:500;font-size:13px;letter-spacing:0}
+.support-track{height:9px;background:#e3ebe4;border-radius:50px;overflow:hidden}
+.support-track i{display:block;height:100%;background:#d29b6c;border-radius:50px}
+.support-track.adjusted i{background:#51a187}
+.support-view p{font-size:12px;color:#687e74;line-height:1.55;margin:12px 0 0}
+.support-arrow{text-align:center;font-size:29px;color:#9bb5a4}
+.research-note{padding:10px 13px;border:1px solid #dce7df;border-radius:11px;font-size:12px;color:#486b5e}
+.research-footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:17px;font-size:11px;color:#72867d}
+.research-footer a{font-weight:800;color:#266c5b}
+body.presentation .research-studio{display:none}
+@media(max-width:690px){.research-summary{gap:8px;padding:13px}.research-stamp{display:none}.research-body{padding:12px}.research-tabs{flex-direction:column}.research-stat-row,.support-lenses{grid-template-columns:1fr}.support-arrow{transform:rotate(90deg)}.support-view{min-height:0}}
+@media(prefers-reduced-motion:reduce){.research-pane{animation:none!important}}
 </style>
 </head>
 <body>
@@ -694,6 +742,64 @@ body.presentation .scene-tip{margin-top:6px}
         <div class="dist-inspector" id="distInspector" aria-live="polite"><strong>Tip:</strong> Tap or hover over any bar to see the exact number of records at that grade. Grade 0 is highlighted in amber.</div>
       </div>
     </details>
+  </section>
+
+  <!-- Optional paper-grounded lab: outside the main presentation path -->
+  <section class="research-studio card" aria-label="Research evidence lab">
+   <details id="researchLab">
+    <summary class="research-summary">
+     <span class="research-mark">∑</span><span class="research-heading"><strong>Research Evidence Lab</strong><small>Explore the paper beyond the classroom: uncertainty, prior grades, and support differences</small></span>
+     <span class="research-stamp">PAPER RESULTS · n = 357</span><span class="chevron">›</span>
+    </summary>
+    <div class="research-body">
+     <p class="research-rule">The evidence below uses the paper's positive-grade sample of <b>357 students</b> unless otherwise labelled. It stays fixed if you change the separate What-if controls. Charts illustrate observed associations, not causal effects.</p>
+     <div class="research-tabs" role="group" aria-label="Research lab view">
+      <button id="researchCIBtn" aria-pressed="true">01 · Confidence intervals</button>
+      <button id="researchGradesBtn" aria-pressed="false">02 · Student grade patterns</button>
+      <button id="researchSupportBtn" aria-pressed="false">03 · School support</button>
+     </div>
+     <div id="researchCI" class="research-pane">
+      <span class="research-kicker">WELCH'S T-TEST · TABLE 4</span><h3>Does the interval cross zero?</h3>
+      <p>Each horizontal line is a <b>95% confidence interval</b> for the difference in mean G3 (paid minus no-paid). The dashed vertical line marks zero difference.</p>
+      <div class="ci-illustration">
+       <svg viewBox="0 0 700 235" role="img" aria-label="Full sample 395: mean gap plus 0.94, 95 percent interval 0.05 to 1.82, p 0.038. Positive grades 357: gap minus 0.19, confidence interval minus 0.86 to plus 0.48, p 0.585.">
+        <g stroke="#dbe6df" stroke-width="1"><path d="M170 43H668M170 104H668M170 166H668"/></g>
+        <path d="M352 22V194" stroke="#839a92" stroke-dasharray="6 5" stroke-width="2"/>
+        <g fill="#668178" font-size="13" font-family="sans-serif" text-anchor="middle"><text x="170" y="217">−1.5</text><text x="291" y="217">−0.5</text><text x="352" y="217">0</text><text x="474" y="217">+1.0</text><text x="656" y="217">+2.5</text></g>
+        <g fill="#435c55" font-size="14" font-family="sans-serif"><text x="10" y="94" font-weight="700">All 395</text><text x="10" y="112" font-size="12">p = 0.038</text><text x="10" y="151" font-weight="700">Positive 357</text><text x="10" y="169" font-size="12">p = 0.585</text></g>
+        <path d="M358.5 98H573" stroke="#218779" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="466.4" cy="98" r="10" fill="#147e71" stroke="#fff" stroke-width="3"/>
+        <path d="M248.6 160H410.6" stroke="#7870b8" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="329" cy="160" r="10" fill="#7168ae" stroke="#fff" stroke-width="3"/>
+        <g font-size="13" font-family="sans-serif" text-anchor="middle" font-weight="700"><text x="466.4" y="79" fill="#186c62">+0.94</text><text x="329" y="140" fill="#655da9">−0.19</text></g>
+        <text x="367" y="15" fill="#6a807a" font-size="11" font-family="sans-serif">Zero gap</text>
+       </svg>
+      </div>
+      <div class="research-stat-row"><div><strong>0.038</strong><span>Full-sample p-value</span></div><div><strong>0.585</strong><span>Positive-grade p-value</span></div><div><strong>−0.86 to +0.48</strong><span>Positive-grade 95% CI</span></div></div>
+      <p class="research-insight"><b>Explain:</b> “With positive grades only, the confidence interval includes zero. These results do not provide strong evidence of a difference in average marks.”</p>
+     </div>
+     <div id="researchGrades" class="research-pane" hidden>
+      <span class="research-kicker">PEARSON CORRELATION · TABLE 5</span><h3>What predicts final grades most strongly?</h3>
+      <p>Each dot is one of the <b>357 actual student records</b>. Switch from G1 to G2 to compare how earlier period grades relate to G3. Points have slight display-only jitter to show overlapping records.</p>
+      <div class="scatter-controls"><div class="scatter-toggle"><button id="scatterG1" aria-pressed="true">First period · G1</button><button id="scatterG2" aria-pressed="false">Second period · G2</button></div><strong id="scatterStat">Pearson r = 0.89</strong></div>
+      <div class="research-scatter" id="scatterCanvas" aria-label="Scatter plot of actual G1 or G2 versus G3 scores"></div>
+      <div class="research-legend"><span><i class="dot paid"></i>Paid tuition</span><span><i class="dot unpaid"></i>No paid tuition</span><span>Dashed line: least-squares fit</span></div>
+      <p class="research-insight" id="scatterTakeaway"><b>Explain:</b> Earlier grades and G3 are strongly associated. Correlation alone cannot establish a causal relationship.</p>
+     </div>
+     <div id="researchSupport" class="research-pane" hidden>
+      <span class="research-kicker">GROUP COMPARISON + REGRESSION · TABLES 4 AND 6</span><h3>Can a raw difference be misleading?</h3>
+      <p>Students given school support scored lower in the raw comparison. Once the paper's model accounted for earlier grades and other factors, the adjusted association became much smaller.</p>
+      <div class="support-lenses">
+       <div class="support-view"><span class="research-kicker">RAW DIFFERENCE · YES MINUS NO</span><strong>−2.21 <small>marks</small></strong><div class="support-track"><i style="width:88.4%"></i></div><p>School support: 9.62 (n = 50) vs 11.83 (n = 307). Welch p &lt; 0.001.</p></div>
+       <span class="support-arrow" aria-hidden="true">→</span>
+       <div class="support-view"><span class="research-kicker">REGRESSION-ADJUSTED COEFFICIENT</span><strong>−0.05 <small>marks</small></strong><div class="support-track adjusted"><i style="width:2%"></i></div><p>Coefficient −0.047 after adjusting for G1 and the paper's other covariates; p = 0.835.</p></div>
+      </div>
+      <div class="research-note"><b>And for paid tuition:</b> the paper's adjusted coefficient is −0.165 marks (p = 0.307; 95% CI −0.48 to +0.15). The full regression model has R² = 0.810.</div>
+      <p class="research-insight"><b>Explain:</b> Students may receive school support because they were struggling already. Neither number shows that school support caused the lower marks.</p>
+     </div>
+     <div class="research-footer"><span>Source: Group 1 paper, Tables 4–6 · original Student Performance data</span><a href="https://github.com/kshitij7737/learning-comparison-paid-classes" target="_blank" rel="noopener noreferrer">Research data and paper ↗</a></div>
+    </div>
+   </details>
   </section>
   <div class="content-low">
     <section class="roster card">
