@@ -1029,6 +1029,55 @@ body.motion-off .studio-room-decor *,body.motion-off .hero:after,body.motion-off
  background:linear-gradient(90deg,#257e69,#d9b179);opacity:.6;transform:scaleX(.92);transform-origin:center}
 @media(max-width:650px){.stage-title-wrap h2 em:after{height:2px}}
 
+
+/* ◐ OPTIONAL CINEMATIC NIGHT STUDIO — identical data, different lighting */
+.stage-theme-toggle{width:34px;height:34px;border-radius:50%;flex:none;
+ border:1px solid #d5dfd5;background:#f7f8f4;color:#2e675e;
+ font-size:19px;display:grid;place-items:center;line-height:1;
+ transition:background .25s,color .25s,box-shadow .25s}
+.stage-theme-toggle:hover{box-shadow:0 0 0 4px #83bd9c23}
+.stage-theme-toggle[aria-pressed="true"]{background:#233e41;color:#f5c88d;border-color:#456e70}
+.stage-frame.night-lab{background:
+ radial-gradient(ellipse at 8% 5%,#1b5a4f79,transparent 48%),
+ radial-gradient(ellipse at 95% 89%,#37346580,transparent 44%),
+ linear-gradient(130deg,#091f25,#142c31 50%,#141f34);color:#edf4ec}
+.stage-frame.night-lab:before{opacity:.12;background-image:radial-gradient(#b0e5c75c .7px,transparent .7px);background-size:24px 24px}
+.night-lab .stage-brand strong{color:#f2f6f0}
+.night-lab .stage-brand small,.night-lab .stage-micro{color:#a3c7bd}
+.night-lab .stage-title-wrap h2{color:#f4f2e9;text-shadow:0 3px 18px #0006}
+.night-lab .stage-title-wrap h2 em{color:#f4c28a!important;-webkit-text-fill-color:#f4c28a!important;text-shadow:0 1px 0 #4d342a!important}
+.night-lab .stage-title-wrap h2 em:after{background:#f1c589;opacity:.9}
+.night-lab .stage-pager{color:#d7f0d5}
+.night-lab .stage-close{background:#1d3940;border-color:#436266;color:#e9f5ec}
+.night-lab .director-btn{background:#4d4031;color:#ffdeb2;border-color:#876d48}
+.night-lab .atlas-toggle{background:#1b4744;color:#d9f3e8;border-color:#527567}
+.night-lab .atlas-toggle[aria-pressed="true"]{background:#e3b578;color:#223735;border-color:#e3b578}
+.night-lab .stage-motion{background:#21413e;color:#d5f0e4;border-color:#527168}
+.night-lab .stage-motion[aria-pressed="true"]{background:#edd0a2;color:#2a4437}
+.night-lab .stage-banner{background:linear-gradient(110deg,#1c453d,#233d45);border-color:#38635a;box-shadow:0 8px 27px #0003}
+.night-lab .stage-banner b,.night-lab .stage-banner .stage-source{color:#f0f5ec}
+.night-lab .stage-banner p{color:#b6d1c8}
+.night-lab .stage-current-chapter{background:#43685b;color:#d9f4e3}
+.night-lab .stage-current-chapter b{color:#f7d9a0}
+.night-lab .stage-classroom{box-shadow:0 28px 57px #0004;border-color:#5e827a}
+.night-lab .stage-metric{background:
+ radial-gradient(ellipse at 70% 20%,#27676a90,transparent 62%),
+ radial-gradient(ellipse at 12% 93%,#243a4f90,transparent 52%),
+ linear-gradient(135deg,#09171f,#102b33);border-color:#47766c;
+ box-shadow:0 22px 50px #0008,0 0 0 1px #b0dfc521}
+.night-lab .stage-metric-number{color:#fcf3e6}
+.night-lab .stage-metric-number.is-negative{color:#ffd4a0}
+.night-lab .stage-proof,.night-lab .stage-evidence{box-shadow:0 13px 30px #0003}
+.night-lab .stage-bottom{box-shadow:0 16px 35px #0005}
+.night-lab .stage-integrity{color:#abcac1}
+.night-lab .stage-integrity span{color:#abcac1}
+.night-lab .studio-window{background:linear-gradient(#263f5d,#5f7291 57%,#2b6269 58%)}
+.night-lab .studio-sun{width:19px;height:19px;background:#fff8e0;box-shadow:0 0 19px #d4e1fa;right:16%;top:12%}
+.night-lab .studio-lightbeam{background:linear-gradient(120deg,#e2f2ff40,transparent);opacity:.28}
+.night-lab .studio-hanging-light span{box-shadow:0 7px 26px #ffe8a2aa}
+@media(max-width:1350px){.stage-theme-toggle{width:29px;height:29px;font-size:16px}.stage-actions{gap:5px}}
+@media(max-width:670px){.stage-theme-toggle{width:31px;height:31px}}
+@media(prefers-reduced-motion:reduce){.stage-theme-toggle{transition:none!important}}
 </style>
 </head>
 <body>
@@ -1351,7 +1400,7 @@ body.motion-off .studio-room-decor *,body.motion-off .hero:after,body.motion-off
   <div class="stage-top">
    <div class="stage-brand"><span class="stage-brand-mark">G1</span><span><strong>THE STATISTICS LAB</strong><small>Extra paid maths classes • Live evidence</small></span></div>
    <div class="stage-title-wrap"><span class="stage-micro">INTERACTIVE STUDENT PERFORMANCE RESEARCH</span><h2>One dataset. <em>Two conclusions.</em></h2></div>
-   <div class="stage-actions"><button id="directorBtn" class="director-btn" aria-pressed="false" title="Play or stop a guided 20-second statistics story">▶ Guided premiere</button><button id="atlasToggle" class="atlas-toggle" aria-pressed="false" title="Switch classroom to a live dot plot of all 395 real records">◉ Data Atlas</button><button id="stageMotion" class="stage-motion" aria-pressed="false">⏸ Pause motion</button><span class="stage-pager" id="stagePager">01 / 03</span><button id="stageClose" class="stage-close" aria-label="Exit presentation stage">✕ <span>Exit stage</span></button></div>
+   <div class="stage-actions"><button id="stageTheme" class="stage-theme-toggle" aria-label="Switch between day and cinematic night studio" aria-pressed="false" title="Cinematic Night Studio">◐</button><button id="directorBtn" class="director-btn" aria-pressed="false" title="Play or stop a guided 20-second statistics story">▶ Guided premiere</button><button id="atlasToggle" class="atlas-toggle" aria-pressed="false" title="Switch classroom to a live dot plot of all 395 real records">◉ Data Atlas</button><button id="stageMotion" class="stage-motion" aria-pressed="false">⏸ Pause motion</button><span class="stage-pager" id="stagePager">01 / 03</span><button id="stageClose" class="stage-close" aria-label="Exit presentation stage">✕ <span>Exit stage</span></button></div>
   </div>
   <div class="stage-banner">
     <span class="stage-signal" aria-hidden="true"></span><span class="stage-current-chapter">ACT <b id="stageActNumber">01</b></span><div><b id="stageHeadline">Start with every recorded grade</b><p id="stageSubtitle">395 original student records · 181 with paid classes · 214 without</p></div>
@@ -2096,6 +2145,11 @@ function toggleStage(){
  if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
 }
 el('stageClose').addEventListener('click',closeStage);
+el('stageTheme').addEventListener('click',()=>{
+ const night=el('stageFrame').classList.toggle('night-lab');
+ el('stageTheme').setAttribute('aria-pressed',String(night));
+ el('stageTheme').title=night?'Return to Day Studio':'Cinematic Night Studio';
+});
 el('stageRecordClose').addEventListener('click',()=>{stageInspected=null;updateStageRecord()});
 el('stageMotion').addEventListener('click',()=>{
  const off=document.body.classList.toggle('motion-off');
