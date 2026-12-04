@@ -180,13 +180,108 @@ body.presentation .scene .class-grid{min-height:180px}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.hero-facts{max-width:490px}.workspace{grid-template-columns:1fr}.right-stack{display:grid;grid-template-columns:1fr 1fr;align-items:start}.right-stack .insight{grid-column:1/-1}.content-low{grid-template-columns:1fr}.class-grid{min-height:240px}}
 @media(max-width:560px){.shell{padding:15px 12px 36px}.topline{margin-bottom:19px}.hero h1{font-size:36px}.hero p{font-size:14px}.control-panel{padding:15px}.control-grid{grid-template-columns:1fr}.control-grid .primary-btn{grid-column:auto}.lab-sliders{grid-template-columns:1fr;gap:7px}.rooms{gap:7px}.room{padding:8px 6px}.board{border-width:2px;padding:6px;min-height:55px}.board-title{font-size:9px}.board-badge{padding:3px 4px}.board-badge b{font-size:14px}.class-grid{min-height:158px;padding-top:6px}.scene{padding:12px 9px}.right-stack{display:flex}.roster-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px 3px}.hero-facts{gap:5px}.fact{padding-left:9px}.fact span{font-size:10px}.card-heading h2{font-size:17px}.footer{display:block}.footer span{display:block;margin-top:5px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* ─── Studio pass: story-first data motion ─── */
+:root{--easing:cubic-bezier(.22,1,.36,1)}
+body{font-family:"Avenir Next","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.006em}
+.hero h1,.big-gap strong{font-family:"Iowan Old Style","Baskerville","Palatino Linotype",Georgia,serif}
+.hero{position:relative}
+.hero:after{content:"";height:4px;width:86px;border-radius:20px;background:linear-gradient(90deg,#157f79,#f3be78);position:absolute;bottom:-13px;left:0}
+.topline{padding:3px 0 8px}
+.brand-mark{box-shadow:0 7px 16px #194e4b25}
+.scene{background:linear-gradient(165deg,#ffffff 5%,#f8fbf8 100%)}
+.room{transition:box-shadow .55s var(--easing),transform .55s var(--easing)}
+.room:hover{box-shadow:0 12px 26px #24403716;transform:translateY(-2px)}
+.board{position:relative;overflow:hidden}
+.board:after{content:"";position:absolute;top:-70%;left:-50%;width:100%;height:250%;background:linear-gradient(90deg,transparent,#ffffff12,transparent);transform:skewX(-20deg) translateX(-160%);animation:boardSweep 11s ease-in-out infinite}
+.class-grid{align-items:end;position:relative}
+.student-stage{display:block;appearance:none;padding:0;border:0;background:transparent;cursor:pointer;border-radius:16px;min-width:0;transition:opacity .65s ease,filter .65s ease,transform .65s var(--easing)!important;filter:drop-shadow(0 4px 3px #1e3b3320)}
+.student-stage:hover{transform:translateY(-5px) scale(1.035)}
+.student-stage:focus-visible{outline-offset:-1px}
+.student-stage svg{pointer-events:none}
+.student-stage .student-grade{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:#fffdf2e8;border:1px solid #dae4d8;border-radius:50px;padding:1px 7px;font-size:10px;font-weight:900;letter-spacing:0;box-shadow:0 2px 7px #1a3b2c10;white-space:nowrap;opacity:0;transition:opacity .2s}
+.student-stage:hover .student-grade,.student-stage:focus-visible .student-grade{opacity:1}
+.student-stage.zero-spotlight:after{content:"0";position:absolute;right:8px;top:13px;display:grid;place-items:center;background:#f6bc78;color:#744419;font-size:11px;font-weight:950;width:19px;height:19px;border:2px solid white;border-radius:50%;box-shadow:0 2px 10px #9757264d}
+.student-stage.seat-excluded{opacity:.16;filter:grayscale(1) blur(.2px);transform:translateY(11px) scale(.78)}
+.student-stage.seat-excluded:hover{opacity:.58;transform:translateY(-1px) scale(.92)}
+.student-stage .cross{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%) rotate(-14deg);font-size:12px;letter-spacing:.02em;color:#7a4d2b;background:#fff5e5e8;border:1px solid #f8d2a1;padding:3px 6px;border-radius:8px;opacity:0;transition:opacity .3s}
+.student-stage.seat-excluded .cross{opacity:1}
+.spotlight-card{margin-top:11px;border-radius:13px;border:1px solid #b9d7cc;background:#edf8f2;display:none;align-items:center;gap:10px;padding:10px 12px;animation:appear .24s ease both}
+.spotlight-card.visible{display:flex}
+.spotlight-icon{width:33px;height:33px;flex:none;display:grid;place-items:center;font-size:16px;background:#d7e7dc;border-radius:10px}
+.spotlight-text{flex:1;font-size:12px;line-height:1.35}
+.spotlight-text strong{display:block;font-size:13px}
+.spotlight-close{border:0;border-radius:50%;background:#d6e8de;width:28px;height:28px;flex:none}
+.filter-story{margin:13px 0 0;padding:0 12px;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s var(--easing),opacity .45s ease;overflow:hidden;pointer-events:none}
+.filter-story>*{min-height:0;overflow:hidden}
+.filter-story.visible{grid-template-rows:1fr;opacity:1;pointer-events:auto}
+.filter-inner{border:1px solid #e7dac9;background:linear-gradient(105deg,#fffaf0,#fdf8ed);border-radius:15px;padding:13px 14px}
+.filter-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.filter-title strong{font-size:12px;letter-spacing:.01em}
+.filter-title .caption{font-size:10px;color:#946a43;font-weight:700}
+.flow-map{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.flow-count{font:400 clamp(25px,2.7vw,34px)/1 "Iowan Old Style",Georgia,serif;letter-spacing:-.045em}
+.flow-count small{display:block;font:700 10px/1.4 "Segoe UI",sans-serif;letter-spacing:0;color:#937453}
+.flow-line{height:40px;position:relative;display:grid;place-items:center}
+.flow-line:before{content:"";width:100%;height:2px;background:linear-gradient(90deg,#bfcebd,#dbad71);position:absolute;top:10px;left:0}
+.flow-line:after{content:"";position:absolute;right:0;top:6px;border-left:7px solid #ba8f5d;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.flow-loss{font-size:12px;font-weight:900;color:#965825;border-radius:20px;background:#f9e2c0;border:1px solid #eecb9c;padding:3px 10px;z-index:1;box-shadow:0 4px 10px #98632615;animation:lossDrop .65s var(--easing) both}
+.flow-sub{font-size:11px;color:#82674b;margin-top:7px}
+.flow-pills{display:inline-flex;gap:5px;flex-wrap:wrap;margin-left:3px}
+.flow-pills b{background:#ffffff99;border-radius:6px;padding:1px 5px;font-weight:850}
+.before-after{margin-top:13px;border-top:1px solid #ffffff24;padding-top:13px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.comp-scene{background:#ffffff13;border:1px solid #ffffff2c;border-radius:11px;padding:8px 10px;transition:background .3s,border-color .3s}
+.comp-scene.selected{background:#ffffff26;border-color:#ecc993}
+.comp-scene .tiny-caption{font-size:10px;text-transform:uppercase;letter-spacing:.075em;color:#c3d3d4;font-weight:800}
+.comp-scene strong{display:block;font-size:23px;font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:-.05em;margin-top:1px}
+.comp-scene small{color:#cbdcde;display:block;font-size:10px}
+.comp-arrow{font-size:18px;font-weight:900;color:#e8c48b}
+.insight .eyebrow{display:flex;align-items:center;gap:7px}
+.insight .eyebrow:before{content:"";width:7px;height:7px;border:1px solid #a8c9bd;border-radius:50%;box-shadow:0 0 0 3px #ffffff0d}
+#bigGap{display:inline-block;transition:color .6s ease}
+#bigGap.flip{animation:gapReveal .65s var(--easing)}
+.scene-floor strong,.metric-label strong{transition:color .3s}
+.zero-explainer{border-top:1px solid #e8eeea;padding-top:13px;margin-top:12px}
+.zero-head{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:9px}
+.zero-head strong{color:var(--ink);font-size:12px}
+.zero-row{display:grid;grid-template-columns:100px 1fr 50px;gap:6px;align-items:center;margin-top:7px;font-size:11px}
+.zero-row .zero-name{font-weight:750;color:#596f6d}
+.zero-row .zero-track{background:#f1f3f1;border-radius:10px;height:8px;overflow:hidden}
+.zero-row .zero-fill{height:100%;background:#d5945c;border-radius:10px;width:0;transition:width .8s var(--easing)}
+.zero-row strong{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.evidence-card{border-top:3px solid #a9d4c3}
+.demo-narrative{border:1px solid #d5e5dc;border-radius:15px;background:linear-gradient(105deg,#edf7ef,#f3f7ee);margin-bottom:15px;padding:13px 16px;display:flex;align-items:flex-start;gap:10px}
+.demo-narrative .story-number{width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;background:#24645a;color:white;font-weight:850;font-size:12px}
+.demo-narrative h3{font-size:13px;margin:0 0 3px}
+.demo-narrative p{margin:0;color:#48645f;font-size:12px}
+.demo-narrative .story-next{margin-left:auto;flex:none;font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:850;color:#216a58;white-space:nowrap}
+.scene-tip{background:#f0f7f1;border:1px solid #d7e9dd;border-radius:12px;margin:12px 0 1px;padding:8px 11px;color:#517065;font-size:11px}
+.note-ribbon{line-height:1.55}
+#motionBtn[aria-pressed="true"]{background:#194645;color:#fff}
+body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:none!important;transition:none!important}
+body.motion-off{scroll-behavior:auto}
+@keyframes lossDrop{0%{opacity:0;transform:translateY(-14px) scale(1.1)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes gapReveal{0%{opacity:.5;transform:translateY(9px) scale(.9)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes boardSweep{0%,65%{transform:skewX(-20deg) translateX(-160%)}88%,100%{transform:skewX(-20deg) translateX(370%)}}
+@media(max-width:860px){.zero-row{grid-template-columns:85px 1fr 42px}}
+@media(max-width:560px){
+.top-actions{gap:4px}.top-actions .outline-btn{padding:8px 9px;font-size:11px}
+.hero:after{bottom:-9px}.filter-story{padding:0}
+.flow-map{gap:6px}.flow-count{font-size:23px}
+.before-after{gap:6px}.comp-scene{padding:7px}.comp-scene strong{font-size:20px}
+.zero-row{grid-template-columns:85px 1fr 40px;gap:4px}
+.demo-narrative{padding:10px 12px}.demo-narrative .story-next{display:none}
+.student-stage.zero-spotlight:after{right:0;top:10px;width:16px;height:16px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.flow-loss,.board:after{animation:none!important}}
+
 </style>
 </head>
 <body>
 <div class="app shell" id="app" data-step="0">
   <div class="topline">
     <div class="brand"><span class="brand-mark">G1</span> STATISTICS LAB <span style="font-weight:500;color:#899894;letter-spacing:0">/ Group 1</span></div>
-    <div class="top-actions"><button class="outline-btn" id="guideBtn" aria-pressed="false">Presenter notes</button><button class="outline-btn" id="presentBtn">⛶ Present</button></div>
+    <div class="top-actions"><button class="outline-btn" id="motionBtn" aria-pressed="false" title="Pause or resume decorative animation">Pause motion</button><button class="outline-btn" id="guideBtn" aria-pressed="false">Presenter notes</button><button class="outline-btn" id="presentBtn">⛶ Present</button></div>
   </div>
   <header class="hero">
     <div>
@@ -200,6 +295,11 @@ body.presentation .scene .class-grid{min-height:180px}
       <div class="fact"><strong>0–20</strong><span>final maths grade (G3)</span></div>
     </div>
   </header>
+  <div class="demo-narrative" aria-live="polite">
+    <div class="story-number" id="storyNumber">01</div>
+    <div><h3 id="storyTitle">First, look at the complete dataset</h3><p id="storyDescription">There are 395 real student records. Compare the two groups before changing anything.</p></div>
+    <span class="story-next" id="storyNext">Step 1 of 3</span>
+  </div>
   <section class="control-panel" aria-label="Interactive demonstration controls">
     <div class="control-head">
       <div class="control-title">Your live classroom demonstration</div>
@@ -213,11 +313,11 @@ body.presentation .scene .class-grid{min-height:180px}
         <div class="segment"><button id="allBtn" aria-pressed="true">All 395 records</button><button id="positiveBtn" aria-pressed="false">Only grades above zero</button></div>
       </div>
       <div>
-        <div class="field-label">02 / Try a pass rule</div>
+        <div class="field-label">02 / Optional pass-rate explorer</div>
         <div class="range-line"><span>Pass at this grade</span><span class="pass-number" id="passValue">10/20</span></div>
         <input type="range" min="1" max="20" step="1" value="10" id="passSlider" aria-label="Hypothetical pass mark">
       </div>
-      <div><div class="field-label">03 / Guided reveal</div><button class="primary-btn" id="nextBtn">Remove the 38 zeros →</button></div>
+      <div><div class="field-label">03 / Next scene</div><button class="primary-btn" id="nextBtn">Remove the 38 zeros →</button></div>
     </div>
     <div class="control-foot"><span class="helper" id="controlHelp">Start with the complete, observed dataset. Then remove recorded zeros to see the mean gap reverse.</span><button class="text-btn" id="resetBtn">↺ Reset to research data</button></div>
     <div class="lab-panel" id="labPanel">
@@ -247,6 +347,17 @@ body.presentation .scene .class-grid{min-height:180px}
           <div class="scene-floor"><strong id="unpaidCount">214</strong><span>student records<br>included in comparison</span></div>
         </article>
       </div>
+      <div class="spotlight-card" id="spotlight" aria-live="polite">
+        <div class="spotlight-icon">✎</div><div class="spotlight-text" id="spotlightText"></div><button class="spotlight-close" id="spotlightClose" aria-label="Close student spotlight">×</button>
+      </div>
+      <div class="filter-story" id="filterStory" aria-label="Animated sample exclusion explanation">
+        <div class="filter-inner">
+          <div class="filter-title"><strong>Watch the sample change, not the grades</strong><span class="caption">DATA PREPARATION</span></div>
+          <div class="flow-map"><div class="flow-count">395<small>all records</small></div><div class="flow-line"><span class="flow-loss">− 38 zero marks</span></div><div class="flow-count">357<small>positive grades</small></div></div>
+          <div class="flow-sub">Excluded from the comparison: <span class="flow-pills"><b>8 with tuition</b><b>30 without tuition</b></span></div>
+        </div>
+      </div>
+      <div class="scene-tip" id="sceneTip">✦ Tap an illustrated student to see one original recorded final mark and whether it counts.</div>
       <p class="scene-note"><span class="bullet">✳</span><span><b>Illustrated students are representative artwork.</b> The numbers come from the original 395 records. Open the record gallery below to see every student represented individually.</span></p>
     </section>
     <aside class="right-stack" aria-label="Live analysis dashboard">
@@ -256,6 +367,11 @@ body.presentation .scene .class-grid{min-height:180px}
         <p class="gap-description" id="gapDescription">The paid-tuition group has the higher average across all 395 observed records.</p>
         <div class="axis" aria-label="Paid minus unpaid mean difference from -2 to +2 marks"><div class="axis-marker" id="gapMarker"></div></div>
         <div class="axis-labels"><span>−2.0</span><span>0</span><span>+2.0</span></div>
+        <div class="before-after" id="beforeAfter" aria-label="Published before and after mean-grade comparisons">
+          <div class="comp-scene selected" id="compareAll"><div class="tiny-caption">All 395</div><strong>+0.94</strong><small>Paid ahead</small></div>
+          <span class="comp-arrow">→</span>
+          <div class="comp-scene" id="comparePositive"><div class="tiny-caption">357 above zero</div><strong>−0.19</strong><small>Paid behind</small></div>
+        </div>
         <div class="insight-tip" id="gapTip">Positive means the paid group scored higher on average. This does not prove tuition caused higher scores.</div>
       </section>
       <section class="score-card card">
@@ -266,6 +382,11 @@ body.presentation .scene .class-grid{min-height:180px}
         <div class="score-title">Passed the chosen cutoff <small id="passCutLabel">≥ 10 / 20</small></div>
         <div class="metric-row"><div class="metric-label"><span><i class="dot paid"></i>Paid tuition</span><strong id="paidPass">—</strong></div><div class="track"><div class="fill paid" id="paidPassBar"></div></div></div>
         <div class="metric-row" style="margin-bottom:6px"><div class="metric-label"><span><i class="dot unpaid"></i>No paid tuition</span><strong id="unpaidPass">—</strong></div><div class="track"><div class="fill unpaid" id="unpaidPassBar"></div></div></div>
+        <div class="zero-explainer" aria-label="Recorded zero rates by tuition status">
+          <div class="zero-head"><strong>Why does the gap flip?</strong><span>Recorded zeros by original group</span></div>
+          <div class="zero-row"><span class="zero-name"><i class="dot paid"></i>Paid tuition</span><div class="zero-track"><div class="zero-fill" style="width:4.42%"></div></div><strong>8/181</strong></div>
+          <div class="zero-row"><span class="zero-name"><i class="dot unpaid"></i>No paid</span><div class="zero-track"><div class="zero-fill" style="width:14.02%"></div></div><strong>30/214</strong></div>
+        </div>
         <div class="footline"><span id="passCountDescription">Number passing</span><strong id="passCounts">—</strong></div>
       </section>
       <section class="evidence-card card">
@@ -350,8 +471,41 @@ function studentSvg(n,g){
  '<rect x="18" y="110" width="7" height="17" rx="2" fill="#b78963"/><rect x="96" y="110" width="7" height="17" rx="2" fill="#b78963"/>'+
  book+'<g class="pencil"><path d="M85 95L91 103" stroke="#d6a54c" stroke-width="2.6" stroke-linecap="round"/><path d="M90 102L93 106" stroke="#3b3b3b" stroke-width="1.4"/></g></svg>';
 }
+const spotlightRecords=allRecords.map((records,g)=>{
+  const zeros=records.filter(r=>r.grade===0);
+  const positive=records.filter(r=>r.grade>0);
+  return g===0?[zeros[0],...positive.slice(0,5)]:[zeros[0],zeros[1],...positive.slice(0,4)];
+});
+let spotlightOpen=null;
+function showSpotlight(g,r){
+  spotlightOpen={g,index:r.index,grade:r.grade};
+  updateSpotlight();
+}
+function updateSpotlight(){
+  if(!spotlightOpen){el('spotlight').classList.remove('visible');return;}
+  const {g,index,grade}=spotlightOpen;
+  const candidates=candidateGroups();
+  const selected=state.lab?candidates[g].slice(0,state.limits[g]):candidates[g];
+  const included=selected.some(r=>r.index===index);
+  const group=groupNames[g];
+  const status=included?'Included in this comparison':'Excluded by the current sample rule';
+  el('spotlightText').innerHTML='<strong>'+group+' · recorded final grade '+grade+'/20</strong><span>'+status+'. '+(grade===0?'The cause of this recorded zero is unknown.':grade>=state.cutoff?'Pass at the currently chosen cutoff.':'Below the currently chosen pass cutoff.')+'</span>';
+  el('spotlight').classList.add('visible');
+}
 function buildScenes(){
- list.forEach((key,g)=>{const container=el(key+'Scene');for(let i=0;i<6;i++){const div=document.createElement('div');div.className='student-stage';div.innerHTML=studentSvg(i+g*5,g);container.appendChild(div)}});
+ list.forEach((key,g)=>{
+   const container=el(key+'Scene');
+   spotlightRecords[g].forEach((r,i)=>{
+     const div=document.createElement('button');
+     div.type='button';
+     div.className='student-stage'+(r.grade===0?' zero-spotlight':'');
+     div.title='Inspect an original student record with final grade '+r.grade+'/20';
+     div.setAttribute('aria-label','Inspect '+groupNames[g]+' student grade '+r.grade+' out of 20');
+     div.innerHTML=studentSvg(i+g*5,g)+'<span class="student-grade">G3: '+r.grade+'</span><span class="cross">Excluded</span>';
+     div.addEventListener('click',()=>showSpotlight(g,r));
+     container.appendChild(div);
+   });
+ });
 }
 function buildGallery(){
  list.forEach((key,g)=>{const container=el(key+'Gallery');const fragment=document.createDocumentFragment();allRecords[g].forEach((r,i)=>{const a=document.createElement('span');a.className='mini'+(r.grade===0?' zero':'');a.style.setProperty('--skin',avatarSkins[(i+g)%6]);a.style.setProperty('--hair',avatarHairs[(i+g)%6]);a.style.setProperty('--shirt',avatarShirts[g][i%6]);a.title=groupNames[g]+' · Student '+(i+1)+' · G3: '+r.grade+'/20';a.setAttribute('aria-hidden','true');fragment.appendChild(a)});container.appendChild(fragment)});
@@ -373,6 +527,7 @@ function redraw(){
  const gap=st[0].mean-st[1].mean;
  const used=st[0].count+st[1].count;
  const originalView=!state.lab;
+ const previousGap=el('bigGap').textContent;
  el('app').dataset.step=state.step;
  el('allBtn').setAttribute('aria-pressed',String(!state.positive&&!state.lab));
  el('positiveBtn').setAttribute('aria-pressed',String(state.positive&&!state.lab));
@@ -402,6 +557,23 @@ function redraw(){
  put('passCounts',st[0].pass+' / '+st[0].count+' · '+st[1].pass+' / '+st[1].count);
  put('passCountDescription','Passed · paid / unpaid');
  put('bigGap',fmt(gap));
+ if(previousGap!==fmt(gap)){
+   el('bigGap').classList.remove('flip');
+   void el('bigGap').offsetWidth;
+   el('bigGap').classList.add('flip');
+ }
+ put('storyNumber',state.step===0?'01':state.step===1?'02':'03');
+ put('storyTitle',state.step===0?'The starting point: all recorded grades':state.step===1?'The reveal: the average gap reverses':'Explore how sample selection changes summaries');
+ put('storyDescription',state.step===0?'181 students with paid tuition and 214 without. At first, the tuition group appears to perform better.':state.step===1?'We excluded 8 zero grades from the paid group and 30 from the no-paid group. No original grade was changed.':'Drag the sliders to select different numbers of actual records. This is an exploratory teaching illustration, not the published comparison.');
+ put('storyNext','Step '+(state.step+1)+' of 3');
+ el('filterStory').classList.toggle('visible',state.positive);
+ el('compareAll').classList.toggle('selected',!state.positive&&!state.lab);
+ el('comparePositive').classList.toggle('selected',state.positive&&!state.lab);
+ spotlightRecords.forEach((records,g)=>{
+   const included=new Set(st[g].arr.map(r=>r.index));
+   Array.from(el(list[g]+'Scene').children).forEach((avatar,i)=>avatar.classList.toggle('seat-excluded',!included.has(records[i].index)));
+ });
+ updateSpotlight();
  el('gapMarker').style.left=Math.max(0,Math.min(100,(gap+2)/4*100))+'%';
  const lead=gap>0.005?'paid-tuition':gap<-.005?'no-paid-tuition':'neither';
  put('gapDescription',lead==='neither'?'The group averages are nearly identical in this view.':'The '+lead+' group has the higher observed average in this view.');
@@ -433,6 +605,7 @@ const spoken=[
 ];
 function updateSpeaker(){put('speakerText',spoken[state.step]);el('speaker').classList.toggle('visible',state.showNotes);el('guideBtn').setAttribute('aria-pressed',String(state.showNotes))}
 function enterStep(n){
+ spotlightOpen=null;
  state.step=(n+3)%3;
  state.lab=state.step===2;
  state.positive=state.step!==0;
@@ -448,17 +621,26 @@ el('paidRange').addEventListener('input',e=>{state.limits[0]=Number(e.target.val
 el('unpaidRange').addEventListener('input',e=>{state.limits[1]=Number(e.target.value);redraw()});
 el('passSlider').addEventListener('input',e=>{state.cutoff=Number(e.target.value);redraw()});
 el('guideBtn').addEventListener('click',()=>{state.showNotes=!state.showNotes;updateSpeaker()});
+el('spotlightClose').addEventListener('click',()=>{spotlightOpen=null;updateSpotlight()});
+el('motionBtn').addEventListener('click',()=>{
+ const off=document.body.classList.toggle('motion-off');
+ el('motionBtn').setAttribute('aria-pressed',String(off));
+ put('motionBtn',off?'Resume motion':'Pause motion');
+});
 el('presentBtn').addEventListener('click',()=>{
  document.body.classList.toggle('presentation');
  if(document.body.classList.contains('presentation')&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
  else if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
 });
 document.addEventListener('keydown',e=>{
- if(e.target&&['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName))return;
- if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();enterStep(state.step+1)}
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.target&&['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+ if(e.target&&e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;
+ if(e.key==='ArrowRight'){e.preventDefault();enterStep(state.step+1)}
  else if(e.key==='ArrowLeft'){e.preventDefault();enterStep(state.step-1)}
  else if(e.key.toLowerCase()==='r')reset();
  else if(e.key.toLowerCase()==='f')el('presentBtn').click();
+ else if(e.key==='Escape'&&spotlightOpen){spotlightOpen=null;updateSpotlight();}
 });
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('presentation')});
 buildScenes();buildGallery();redraw();
