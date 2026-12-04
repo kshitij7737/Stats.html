@@ -800,6 +800,23 @@ body.director-active .stage-banner{border-color:#c4d4ac}
 @media(max-width:950px){.director-btn{font-size:10px;padding:8px 9px}}
 @media(max-width:650px){.director-btn{display:none!important}}
 @media(prefers-reduced-motion:reduce){.director-progress i{animation:none!important;transform:scaleX(1)}}
+
+/* The front door to a research studio, not a link buried in navigation */
+.hero-launch-row{display:flex;align-items:stretch;flex-wrap:wrap;gap:9px;margin-top:15px}
+.hero-launch-primary,.hero-launch-secondary{display:flex;align-items:center;gap:12px;border-radius:13px;padding:11px 15px;cursor:pointer;text-align:left;min-width:0;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,border-color .25s}
+.hero-launch-primary{border:1px solid #153f37;background:linear-gradient(115deg,#194a40,#247b68);color:#fff;box-shadow:0 8px 19px #24594325}
+.hero-launch-secondary{border:1px solid #cbded2;background:#fffdf9;color:#245c4e;box-shadow:0 3px 10px #164d3510}
+.hero-launch-primary:hover,.hero-launch-secondary:hover{transform:translateY(-2px);box-shadow:0 11px 23px #184d3a2c}
+.hero-launch-primary span:nth-child(2),.hero-launch-secondary span:nth-child(2){font-size:12px;letter-spacing:-.01em;font-weight:900;line-height:1.3}
+.hero-launch-primary small,.hero-launch-secondary small{display:block;font-size:10px;margin-top:2px;font-weight:500;letter-spacing:0}
+.hero-launch-primary small{color:#c8e5d9}.hero-launch-secondary small{color:#789184}
+.hero-launch-sigil{display:grid;place-items:center;width:30px;height:30px;border:1px solid #ffffff36;border-radius:10px;background:#ffffff1c;font-size:13px}
+.hero-atlas-glyph{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#e0efe5;color:#236c5b;font-size:20px}
+.hero-launch-arrow{margin-left:5px;align-self:center;font-size:20px;color:#d5e9c8}
+.hero-launch-primary:focus-visible,.hero-launch-secondary:focus-visible{outline:3px solid #dfa15a;outline-offset:3px}
+@media(max-width:770px){.hero-launch-row{margin:12px 0}.hero-launch-primary,.hero-launch-secondary{flex:1;min-width:175px;padding:10px 11px}.hero-launch-primary span:nth-child(2),.hero-launch-secondary span:nth-child(2){font-size:11px}}
+@media(max-width:425px){.hero-launch-row{display:grid;grid-template-columns:1fr}.hero-launch-primary,.hero-launch-secondary{width:100%}}
+@media(prefers-reduced-motion:reduce){.hero-launch-primary,.hero-launch-secondary{transition:none!important}}
 </style>
 </head>
 <body>
@@ -813,6 +830,11 @@ body.director-active .stage-banner{border-color:#c4d4ac}
       <div class="kicker">AN INTERACTIVE RESEARCH STORY · DECEMBER 2026</div>
       <h1>Who counts in <em>the classroom?</em></h1>
       <p>One dataset. Two tuition groups. Change the sample rule and watch the comparison change—without changing a single student's final mark.</p>
+
+      <div class="hero-launch-row" aria-label="Start an immersive research demonstration">
+        <button class="hero-launch-primary" id="heroStudioBtn"><span class="hero-launch-sigil">▶</span><span>Launch the Research Studio<small>One-screen interactive presentation</small></span><span class="hero-launch-arrow">↗</span></button>
+        <button class="hero-launch-secondary" id="heroAtlasBtn"><span class="hero-atlas-glyph">◉</span><span>Explore all 395 records<small>Live Data Atlas & Reversal Engine</small></span></button>
+      </div>
     </div>
     <div class="hero-facts" aria-label="Verified study facts">
       <div class="fact"><strong>395</strong><span>actual student records</span></div>
@@ -1812,6 +1834,8 @@ function startDirector(){
  later(moments[3],()=>{stopDirector();put('directorBtn','↺ Replay premiere')});
 }
 el('directorBtn').addEventListener('click',startDirector);
+el('heroStudioBtn').addEventListener('click',()=>{if(el('stageFrame').hidden)toggleStage()});
+el('heroAtlasBtn').addEventListener('click',()=>{if(el('stageFrame').hidden)toggleStage();toggleAtlas(true)});
 
 function closeStage(){
  stopDirector();
