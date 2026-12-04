@@ -61,6 +61,24 @@ The 12 large animated student illustrations are **representative vector artwork*
 - **Presenter notes:** on-screen button
 - **Reduced motion:** follows system accessibility preference
 
+
+## Research Evidence Lab — optional deep dive
+
+Open the live page and click **Explore the full paper**. The lab is deliberately collapsed until needed, so the main 395 → 357 demonstration stays simple.
+
+The four published-paper demonstrations are:
+
+1. **Confidence intervals:** compare the full-sample 95% interval (+0.053 to +1.821, p = 0.038) with the positive-grade interval (−0.857 to +0.484, p = 0.585). The latter includes zero.
+2. **Prior grades scatterplot:** the exact 357 positive-grade records appear as points. Switch between G1 and G2. Pearson r is about **0.89** for G1 and **0.97** for G2. Visual jitter is only for overlapping point readability; all calculations use original grades.
+3. **School-support comparison:** the original mean difference is **−2.21** marks (9.62 vs 11.83, yes minus no). In the paper's multiple regression the adjusted school-support coefficient is **−0.047** marks (p = 0.835). This is evidence about adjustment, not causal harm or benefit.
+4. **Chi-square comparisons:** among positive-grade records, pass rates are **130/173 (75.1%)** vs **135/184 (73.4%)**, p ≈ 0.70. Among all records, zero rates are **8/181 (4.4%)** vs **30/214 (14.0%)**, p ≈ 0.001. These are different outcomes.
+
+The Evidence Lab also contains an analysis-trail diagram (raw 395 → positive 357 → tests → cautious interpretation) and five click-to-open viva explanations: zero-grade interpretation, Welch's test, p-values, R², and why observational associations cannot establish causality.
+
+**Accuracy safeguard:** Source data from \`data/student_mat_raw_with_id.csv\` in the accompanying research repository was verified against all 395 G3 values already used in this HTML. Extra G1, G2 and covariate values were embedded only after checking row order and group membership. Published tests remain fixed when the separate illustrative sample-size sliders move.
+
+**Presentation route:** main classroom 395 → filter 357 → sum / denominator proof → optional Evidence Lab. On a short call, show just the CI chart or the G1/G2 scatterplot as the extra third demonstration.
+
 ## Dataset and authors
 Dataset: Student Performance mathematics records from Portuguese secondary schools, made available via Kaggle/UCI. Original source: Cortez & Silva (2008). Presentation team: Kshitij Taluja, Sahaja D., Devansh Chhabria, Aliston Laiju.
 
