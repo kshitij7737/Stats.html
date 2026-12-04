@@ -101,6 +101,30 @@ The separate detailed page and four-module Research Evidence Lab remain availabl
 - The raw school-support gap (−2.21) and adjusted regression coefficient (−0.047) are different quantities; the chart uses a stated common scale and does not imply causal effects.
 - Pause/reduced-motion controls limit potentially distracting movement, while the core statistical values remain legible without animation.
 
+
+## Signature studio features — Data Atlas and Guided Premiere
+
+The classic classroom and its verified paper-linked results are unchanged. The new **Data Atlas** gives visitors a direct view of the actual 395 source observations.
+
+- In **Present** mode, select **Data Atlas** to toggle between 12 representative animated illustrated students and **395 genuine individual grade dots**. Each dot is positioned by its original recorded G3 final grade; tied scores stack vertically. Both groups are shown on their own original sample scales.
+- Each of the 395 dots is individually inspectable. Inspect a dot to view its original synthetic source row ID (S001–S395), G1, G2, G3, absences, tuition group, and whether it is included under the current zero-removal rule. Records were matched against the original \`student_mat_raw_with_id.csv\`, including group membership and every G3 mark.
+- **Reversal Engine:** step manually through 0 to 38 zero-grade exclusions, or select **Play the reveal**. The count removed from each group is proportional to its 8 and 30 zeros, with an illustrative, fixed removal order. Raw totals remain **1,977** in the tuition group and **2,137** in the no-paid group, and the displayed means are recomputed as the denominator changes.
+- **Essential interpretation:** Only the **0/38 endpoint** (all n=395, gap +0.94, Welch p≈0.038) and the **38/38 endpoint** (positive n=357, gap −0.19, Welch p≈0.585) correspond to the paper's published analyses. Intermediate levels are an interactive descriptive illustration, not a tested sequence, causal effect, or newly published inferential result. Their values depend on the chosen order of removing zeros.
+- The Atlas shows a live trajectory of the mean gap. Grade zero is highlighted in gold; excluded records become visibly muted. Students can explore different recorded marks with keyboard focus.
+- **Export evidence snapshot** saves a source-cited standalone SVG evidence card with the current descriptive group counts, totals, means and mean gap. It is labelled when the stage is intermediate.
+- **Guided premiere** (desktop): a user-started, optional roughly 20-second automatic narrative that starts at the 395-record classroom, switches to the real-data Atlas, plays the zero-removal sequence, and returns to the published positive-grade classroom view. It can be stopped at any point and respects reduced motion. Manual controls take over when used.
+
+### Recommended teacher walkthrough (60–90 seconds)
+
+1. Press **Present** to open the concise, one-screen projector view.
+2. Show all **395** original records and the full-sample paid-minus-no-paid gap **+0.94**.
+3. Open **Data Atlas**, point out that each dot is one real observation, and optionally select a specific source record.
+4. Press **Play the reveal** or drag the **0–38** scrubber to visualise removing the recorded zero scores, emphasizing that only endpoints are the paper's formal analyses.
+5. Show the updated 357-record endpoint and the invariance of group sums. Toggle **Return to Classroom** and explain why the gap becomes **−0.19**.
+6. If the instructor asks for methodological depth, exit the projector stage and open the **Research Evidence Lab** to show the fixed confidence intervals, actual G1/G2 scatterplot, support-adjustment comparison and chi-square evidence.
+
+**Safety / methodology:** The research does not establish that tuition caused grade differences. The recorded zeros have no confirmed cause. Choosing positive grades is a sample-selection decision that may introduce bias. None of the visuals should be presented as randomized experimental evidence.
+
 ## Dataset and authors
 Dataset: Student Performance mathematics records from Portuguese secondary schools, made available via Kaggle/UCI. Original source: Cortez & Silva (2008). Presentation team: Kshitij Taluja, Sahaja D., Devansh Chhabria, Aliston Laiju.
 
