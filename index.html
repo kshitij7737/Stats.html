@@ -1274,7 +1274,7 @@ body.motion-off .stage-zero-chip{opacity:1;transform:none}
       <p>One dataset. Two tuition groups. Change the sample rule and watch the comparison change—without changing a single student's final mark.</p>
 
       <div class="hero-launch-row" aria-label="Start an immersive research demonstration">
-        <button class="hero-launch-primary" id="heroStudioBtn"><span class="hero-launch-sigil">▶</span><span>Play the 60-second demo<small>Automatic classroom walkthrough</small></span><span class="hero-launch-arrow">↗</span></button>
+        <button class="hero-launch-primary" id="heroStudioBtn"><span class="hero-launch-sigil">▶</span><span>Play classroom demo<small>Automatic classroom walkthrough</small></span><span class="hero-launch-arrow">↗</span></button>
         <button class="hero-launch-secondary" id="heroAtlasBtn"><span class="hero-atlas-glyph">◉</span><span>Explore all 395 records<small>Live Data Atlas & Reversal Engine</small></span></button>
       </div>
     </div>
@@ -1581,7 +1581,7 @@ body.motion-off .stage-zero-chip{opacity:1;transform:none}
   <div class="stage-top">
    <div class="stage-brand"><span class="stage-brand-mark">G1</span><span><strong>THE STATISTICS LAB</strong><small>Extra paid maths classes • Live evidence</small></span></div>
    <div class="stage-title-wrap"><span class="stage-micro">INTERACTIVE STUDENT PERFORMANCE RESEARCH</span><h2>One dataset. <em>Two conclusions.</em></h2></div>
-   <div class="stage-actions"><button id="stageTheme" class="stage-theme-toggle" aria-label="Switch between day and cinematic night studio" aria-pressed="false" title="Cinematic Night Studio">◐</button><button id="directorBtn" class="director-btn" aria-pressed="false" title="Play or stop a guided 60-second statistics story">▶ Guided premiere</button><button id="atlasToggle" class="atlas-toggle" aria-pressed="false" title="Switch classroom to a live dot plot of all 395 real records">◉ Data Atlas</button><button id="stageMotion" class="stage-motion" aria-pressed="false">⏸ Pause motion</button><span class="stage-pager" id="stagePager">01 / 03</span><button id="stageClose" class="stage-close" aria-label="Exit presentation stage">✕ <span>Exit stage</span></button></div>
+   <div class="stage-actions"><button id="stageTheme" class="stage-theme-toggle" aria-label="Switch between day and cinematic night studio" aria-pressed="false" title="Cinematic Night Studio">◐</button><button id="directorBtn" class="director-btn" aria-pressed="false" title="Play or stop a guided classroom walkthrough">▶ Guided premiere</button><button id="atlasToggle" class="atlas-toggle" aria-pressed="false" title="Switch classroom to a live dot plot of all 395 real records">◉ Data Atlas</button><button id="stageMotion" class="stage-motion" aria-pressed="false">⏸ Pause motion</button><span class="stage-pager" id="stagePager">01 / 03</span><button id="stageClose" class="stage-close" aria-label="Exit presentation stage">✕ <span>Exit stage</span></button></div>
   </div>
   <div class="stage-banner">
     <span class="stage-signal" aria-hidden="true"></span><span class="stage-current-chapter">ACT <b id="stageActNumber">01</b></span><div><b id="stageHeadline">Start with every recorded grade</b><p id="stageSubtitle">395 original student records · 181 with paid classes · 214 without</p></div>
@@ -2171,7 +2171,7 @@ function atlasPlay(){
  if(atlasMeta.raf){atlasStop();return}
  if(document.body.classList.contains('motion-off')||window.matchMedia('(prefers-reduced-motion: reduce)').matches){atlasSetRemoved(38);return}
  if(atlasMeta.removed>=38)atlasSetRemoved(0);
- const base=atlasMeta.removed,started=performance.now(),duration=(38-base)*155;
+ const base=atlasMeta.removed,started=performance.now(),duration=(38-base)*(director.active?500:155);
  put('atlasPlay','Ⅱ Pause reveal');
  function step(now){
   if(!atlasMeta.enabled){atlasStop();return}
@@ -2312,7 +2312,7 @@ function startDirector(){
  el('directorBtn').setAttribute('aria-pressed','true');
  put('directorBtn','Ⅱ Stop premiere');
  const reduced=document.body.classList.contains('motion-off')||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const moments=[15000,28000,44000,60000];
+ const moments=[22000,44000,78000,120000];
  document.body.style.setProperty('--director-duration',moments[3]+'ms');
  const later=(ms,fn)=>director.timeouts.push(setTimeout(()=>{if(director.active&&!el('stageFrame').hidden)fn()},ms));
  later(moments[0],()=>{toggleAtlas(true);atlasSetRemoved(0)});
